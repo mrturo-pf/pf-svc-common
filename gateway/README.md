@@ -14,7 +14,7 @@ corresponding Cloud Run service. Direct Cloud Run URLs remain rollback paths.
 
 ## Current proof of concept
 
-`openapi/pf-gateway-health.yaml` exposes health and one read-only route per backend:
+`openapi/pf-svc-gateway-proxy.json` defines the active gateway routes and backend configuration:
 
 ```text
 GET /reference/health
