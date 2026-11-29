@@ -429,15 +429,15 @@ jobs:
           fi
 
           for SECRET in "${REQUIRED_SECRETS[@]}"; do
-            if ! gcloud secrets describe "${SECRET}" --quiet >/dev/null 2>&1; then
-              echo "ERROR: required Secret Manager secret does not exist or is not visible: ${SECRET}"
+            echo "Ensuring ${RUNTIME_SERVICE_ACCOUNT} can access ${SECRET}"
+            if ! gcloud secrets add-iam-policy-binding "${SECRET}" \
+                --member="serviceAccount:${RUNTIME_SERVICE_ACCOUNT}" \
+                --role="roles/secretmanager.secretAccessor" \
+                --quiet; then
+              echo "ERROR: deployer identity cannot reconcile IAM for ${SECRET}."
+              echo "Grant the deployer secret IAM administration permission, then rerun this deploy."
               exit 1
             fi
-            echo "Ensuring ${RUNTIME_SERVICE_ACCOUNT} can access ${SECRET}"
-            gcloud secrets add-iam-policy-binding "${SECRET}" \
-              --member="serviceAccount:${RUNTIME_SERVICE_ACCOUNT}" \
-              --role="roles/secretmanager.secretAccessor" \
-              --quiet
           done
 
       # Pre-flight check: verify Secret Manager secrets exist before deploying
