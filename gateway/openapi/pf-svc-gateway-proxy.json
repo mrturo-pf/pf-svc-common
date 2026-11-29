@@ -1026,7 +1026,7 @@
         "x-google-backend": {
           "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
           "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
+          "deadline": 300.0,
           "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
         },
         "responses": {
