@@ -133,6 +133,10 @@ on:
         required: false
         type: boolean
         default: true
+    secrets:
+      GCP_SA_KEY:
+        description: 'Bootstrap GCP service-account key used for IAM reconciliation'
+        required: false
 
 # Deploy concurrency is scoped to the deploy job below. Keeping it out of the
 # workflow-level concurrency group prevents a documentation-only run from
