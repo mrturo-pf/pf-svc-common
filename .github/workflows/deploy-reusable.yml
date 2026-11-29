@@ -402,10 +402,58 @@ jobs:
           service_account: ${{ inputs.deployer_service_account }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
 
+      # Reconcile runtime secret access with the bootstrap identity. The deployer
+      # identity is intentionally least-privileged and cannot change Secret Manager
+      # IAM bindings; GCP_SA_KEY is the setup identity already used by gcp-setup.
+      # This makes secret renames and new runtime service accounts self-healing
+      # without requiring a separate manual setup run.
+      - name: Authenticate with bootstrap identity for IAM reconciliation
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Ensure runtime service account can access deployment secrets
+        env:
+          RUNTIME_SERVICE_ACCOUNT: ${{ env.RUNTIME_SA }}
+        run: |
+          set -euo pipefail
+
+          SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
+          SERVICE_UPPER="$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')"
+          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ] || [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
+            API_KEY_SECRET="PF_SVC_API_KEY"
+          else
+            API_KEY_SECRET="PF_${SERVICE_UPPER}_API_KEY"
+          fi
+
+          REQUIRED_SECRETS=("${{ inputs.database_secret_name }}" "${API_KEY_SECRET}")
+          if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
+            REQUIRED_SECRETS+=("PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID")
+          fi
+
+          for SECRET in "${REQUIRED_SECRETS[@]}"; do
+            if ! gcloud secrets describe "${SECRET}" --quiet >/dev/null 2>&1; then
+              echo "ERROR: required Secret Manager secret does not exist or is not visible: ${SECRET}"
+              exit 1
+            fi
+            echo "Ensuring ${RUNTIME_SERVICE_ACCOUNT} can access ${SECRET}"
+            gcloud secrets add-iam-policy-binding "${SECRET}" \
+              --member="serviceAccount:${RUNTIME_SERVICE_ACCOUNT}" \
+              --role="roles/secretmanager.secretAccessor" \
+              --quiet
+          done
+
+      # Return to the least-privileged deployer identity for the actual deploy.
+      - name: Re-authenticate deployer identity
+        uses: ./.pf-svc-common/.github/actions/gcp-auth
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          workload_identity_provider: ${{ inputs.workload_identity_provider }}
+          service_account: ${{ inputs.deployer_service_account }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
       # Pre-flight check: verify Secret Manager secrets exist before deploying
-      # Note: This requires the SA to have secretmanager.viewer permissions
-      # If it fails, deployment will continue but may fail later if secrets are missing
-      - name: Verify Secret Manager secrets exist (optional)
+      - name: Verify Secret Manager secrets exist
         continue-on-error: true
         run: |
           set -e
