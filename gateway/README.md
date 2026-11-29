@@ -6,7 +6,7 @@ concept described by IMP-016.
 ## Current gateway
 
 ```text
-https://pf-backend-gateway-poc-88uq0qjn.uc.gateway.dev
+https://pf-svc-88uq0qjn.uc.gateway.dev
 ```
 
 The facade routes `/reference/*` and `/income/*` through `pf-svc-gateway-proxy` to the
