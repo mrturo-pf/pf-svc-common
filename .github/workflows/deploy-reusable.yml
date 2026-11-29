@@ -406,40 +406,9 @@ jobs:
           service_account: ${{ inputs.deployer_service_account }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
 
-      # Reconcile runtime secret access with the deployer WIF identity. This makes
-      # secret renames and new runtime service accounts self-healing without a
-      # separate manual setup run.
-      - name: Ensure runtime service account can access deployment secrets
-        env:
-          RUNTIME_SERVICE_ACCOUNT: ${{ env.RUNTIME_SA }}
-        run: |
-          set -euo pipefail
-
-          SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
-          SERVICE_UPPER="$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')"
-          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ] || [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            API_KEY_SECRET="PF_SVC_API_KEY"
-          else
-            API_KEY_SECRET="PF_${SERVICE_UPPER}_API_KEY"
-          fi
-
-          REQUIRED_SECRETS=("${{ inputs.database_secret_name }}" "${API_KEY_SECRET}")
-          if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            REQUIRED_SECRETS+=("PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID")
-          fi
-
-          for SECRET in "${REQUIRED_SECRETS[@]}"; do
-            echo "Ensuring ${RUNTIME_SERVICE_ACCOUNT} can access ${SECRET}"
-            if ! gcloud secrets add-iam-policy-binding "${SECRET}" \
-                --member="serviceAccount:${RUNTIME_SERVICE_ACCOUNT}" \
-                --role="roles/secretmanager.secretAccessor" \
-                --quiet; then
-              echo "ERROR: deployer identity cannot reconcile IAM for ${SECRET}."
-              echo "Grant the deployer secret IAM administration permission, then rerun this deploy."
-              exit 1
-            fi
-          done
-
+      # Secret Manager IAM is provisioned by the dedicated setup workflow and is
+      # intentionally not mutated by the deployer. This keeps WIF deployers within
+      # least privilege and makes missing runtime access fail during validation.
       # Pre-flight check: verify Secret Manager secrets exist before deploying
       - name: Verify Secret Manager secrets exist
         continue-on-error: true
@@ -602,10 +571,6 @@ jobs:
           fi
           SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest,${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
 
-          # PF_SVC_API_KEY for services calling pf-svc-reference.
-          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ]; then
-            SECRETS_ARG="${SECRETS_ARG},PF_SVC_API_KEY=PF_SVC_API_KEY:latest"
-          fi
 
           # Google Drive CSV export credentials for pf-svc-reference only (powers
           # POST /exports/financial-data). Since the 2026-09-20 migration
