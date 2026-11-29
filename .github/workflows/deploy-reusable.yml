@@ -406,16 +406,9 @@ jobs:
           service_account: ${{ inputs.deployer_service_account }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
 
-      # Reconcile runtime secret access with the bootstrap identity. The deployer
-      # identity is intentionally least-privileged and cannot change Secret Manager
-      # IAM bindings; GCP_SA_KEY is the setup identity already used by gcp-setup.
-      # This makes secret renames and new runtime service accounts self-healing
-      # without requiring a separate manual setup run.
-      - name: Authenticate with bootstrap identity for IAM reconciliation
-        uses: google-github-actions/auth@v3
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
+      # Reconcile runtime secret access with the deployer WIF identity. This makes
+      # secret renames and new runtime service accounts self-healing without a
+      # separate manual setup run.
       - name: Ensure runtime service account can access deployment secrets
         env:
           RUNTIME_SERVICE_ACCOUNT: ${{ env.RUNTIME_SA }}
@@ -446,15 +439,6 @@ jobs:
               --role="roles/secretmanager.secretAccessor" \
               --quiet
           done
-
-      # Return to the least-privileged deployer identity for the actual deploy.
-      - name: Re-authenticate deployer identity
-        uses: ./.pf-svc-common/.github/actions/gcp-auth
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-          workload_identity_provider: ${{ inputs.workload_identity_provider }}
-          service_account: ${{ inputs.deployer_service_account }}
-          project_id: ${{ secrets.GCP_PROJECT_ID }}
 
       # Pre-flight check: verify Secret Manager secrets exist before deploying
       - name: Verify Secret Manager secrets exist
