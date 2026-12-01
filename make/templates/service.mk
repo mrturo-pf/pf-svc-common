@@ -32,7 +32,7 @@ include ../pf-svc-common/make/common.mk
 # EXTERNAL_API_URL ?= https://api.example.com
 
 # Example: Database dependency (if using pf-db)
-# PF_DATABASE_URL ?= postgresql+asyncpg://pf_db:pf_db@localhost:5432/pf_db
+# PF_SVC_INCOME_DATABASE_URL ?= postgresql+asyncpg://pf_db:pf_db@localhost:5432/pf_db
 
 # ============================================================================
 # Service-specific targets
@@ -42,10 +42,10 @@ include ../pf-svc-common/make/common.mk
 # and call pf_corporate_tooling_env_block at the end -- see pf-svc-income/pf-svc-reference
 # for the reference implementation. Its CORPORATIVE_* defaults are generic
 # placeholder URLs (no real hostname committed), so you only need to pass
-# through service-specific vars (PF_DATABASE_URL, [SERVICE_NAME]_API_KEY, ...).
+# through service-specific vars (PF_SVC_INCOME_DATABASE_URL, [SERVICE_NAME]_API_KEY, ...).
 .PHONY: env-write
 env-write: ## Write .env file with service-specific defaults (delegates to scripts/write_env.sh)
-	@PF_DATABASE_URL="$(PF_DATABASE_URL)" \
+	@PF_SVC_INCOME_DATABASE_URL="$(PF_SVC_INCOME_DATABASE_URL)" \
 		CORPORATIVE_PIP_INDEX="$(CORPORATIVE_PIP_INDEX)" \
 		CORPORATIVE_NPM_REGISTRY="$(CORPORATIVE_NPM_REGISTRY)" \
 		CORPORATIVE_PROXY="$(CORPORATIVE_PROXY)" \

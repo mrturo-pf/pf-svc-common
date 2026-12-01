@@ -89,7 +89,7 @@ on:
         description: 'Secret Manager name containing this service database URL'
         required: false
         type: string
-        default: PF_DATABASE_URL
+        default: PF_SVC_INCOME_DATABASE_URL
       workload_identity_provider:
         description: 'Full GitHub OIDC Workload Identity provider resource name'
         required: true
@@ -552,7 +552,7 @@ jobs:
           echo "Deploying immutable image: ${IMAGE}"
           
           # Secret Manager secrets
-          # Always include PF_DATABASE_URL
+          # Always include PF_SVC_INCOME_DATABASE_URL
           # API key follows naming convention: PF_<UPPERCASE_REPO_NAME>_API_KEY
           # Extract the service name without 'pf-' prefix (pf-svc-reference -> RATES, pf-svc-income -> SVC_INCOME)
           SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
@@ -567,7 +567,7 @@ jobs:
           if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
             DATABASE_ENV="PF_SVC_REFERENCE_DATABASE_URL"
           else
-            DATABASE_ENV="PF_DATABASE_URL"
+            DATABASE_ENV="PF_SVC_INCOME_DATABASE_URL"
           fi
           SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest,${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
 
