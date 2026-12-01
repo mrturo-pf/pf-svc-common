@@ -9,7 +9,7 @@ can ever be committed.
 
 `pf-svc-common` is shared build/Make infrastructure (`make/`, `scripts/`) with
 no application code and no credentials of its own — every value it touches
-(`PF_DATABASE_URL`, `[SERVICE]_API_KEY`, etc.) is passed in by the *calling*
+(`PF_SVC_INCOME_DATABASE_URL`, `[SERVICE]_API_KEY`, etc.) is passed in by the *calling*
 service's own Makefile/environment, not stored here.
 
 This folder exists purely for consistency with the other modules in this

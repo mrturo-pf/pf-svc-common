@@ -17,7 +17,7 @@ include ../pf-svc-common/make/common.mk
 # Service-specific targets
 .PHONY: env-write
 env-write:
-    @printf 'PF_DATABASE_URL=postgresql+asyncpg://pf_db:pf_db@localhost:5432/pf_db\n' > $(ENV_FILE)
+    @printf 'PF_SVC_INCOME_DATABASE_URL=postgresql+asyncpg://pf_db:pf_db@localhost:5432/pf_db\n' > $(ENV_FILE)
     # ... more variables
 
 .PHONY: local-up

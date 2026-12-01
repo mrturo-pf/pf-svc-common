@@ -3,7 +3,7 @@
 # ==============================================================================
 #
 # This workflow creates all required GCP resources for deploying PF services:
-#   - Secret Manager secrets (PF_DATABASE_URL, PF_SVC_API_KEY)
+#   - Secret Manager secrets (PF_SVC_INCOME_DATABASE_URL, PF_SVC_API_KEY)
 #   - Artifact Registry repositories
 #   - Service Account IAM permissions
 #
@@ -146,9 +146,9 @@ jobs:
             fi
           }
           
-          # PF_DATABASE_URL (shared by all services)
+          # PF_SVC_INCOME_DATABASE_URL (shared by all services)
           create_secret_if_missing \
-            "PF_DATABASE_URL" \
+            "PF_SVC_INCOME_DATABASE_URL" \
             "postgresql+asyncpg://user:pass@/pf_db?host=/cloudsql/${{ secrets.GCP_PROJECT_ID }}:${{ env.REGION }}:pf-db"
           
           # Service-specific API keys
@@ -177,11 +177,11 @@ jobs:
             
             echo "Granting ${SA} access to secrets..."
             
-            # Grant access to PF_DATABASE_URL (all services need this)
-            gcloud secrets add-iam-policy-binding PF_DATABASE_URL \
+            # Grant access to PF_SVC_INCOME_DATABASE_URL (all services need this)
+            gcloud secrets add-iam-policy-binding PF_SVC_INCOME_DATABASE_URL \
               --member="serviceAccount:${SA}" \
               --role="roles/secretmanager.secretAccessor" \
-              --quiet || echo "  Could not grant ${SA} access to PF_DATABASE_URL"
+              --quiet || echo "  Could not grant ${SA} access to PF_SVC_INCOME_DATABASE_URL"
             
             # Grant service-specific secret access
             if [ "${SERVICE}" = "pf-svc-reference" ]; then
@@ -219,7 +219,7 @@ jobs:
           echo ""
           echo "Next Steps:"
           echo "1. Update Secret Manager secrets with real values:"
-          echo "   - PF_DATABASE_URL: your actual database connection string"
+          echo "   - PF_SVC_INCOME_DATABASE_URL: your actual database connection string"
           echo "   - API keys: secure random values (already generated)"
           echo ""
           echo "2. Verify Service Account permissions are correct"
