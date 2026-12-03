@@ -54,7 +54,7 @@
 #
 # ==============================================================================
 
-name: Deploy to Cloud Run (Reusable)
+name: CI / Deploy to Cloud Run
 
 on:
   workflow_call:
