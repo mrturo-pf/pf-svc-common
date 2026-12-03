@@ -90,6 +90,11 @@ on:
         required: false
         type: string
         default: PF_SVC_INCOME_DATABASE_URL
+      api_key_secret_name:
+        description: 'Optional Secret Manager name containing a legacy API key'
+        required: false
+        type: string
+        default: ''
       workload_identity_provider:
         description: 'Full GitHub OIDC Workload Identity provider resource name'
         required: true
@@ -420,13 +425,7 @@ jobs:
           # Extract service name without 'pf-' prefix (pf-svc-reference -> RATES)
           SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
           SERVICE_UPPER=$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')
-          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ]; then
-            API_KEY_SECRET="PF_SVC_API_KEY"
-          elif [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            API_KEY_SECRET="PF_SVC_API_KEY"
-          else
-            API_KEY_SECRET="PF_${SERVICE_UPPER}_API_KEY"
-          fi
+          API_KEY_SECRET="${{ inputs.api_key_secret_name }}"
           
           MISSING_SECRETS=()
           
@@ -435,16 +434,9 @@ jobs:
             MISSING_SECRETS+=("${DATABASE_SECRET}")
           fi
           
-          # Check service-specific API key
-          if ! gcloud secrets describe "${API_KEY_SECRET}" --quiet > /dev/null 2>&1; then
+          # Legacy API key is optional during the JWT-only migration.
+          if [ -n "${API_KEY_SECRET}" ] && ! gcloud secrets describe "${API_KEY_SECRET}" --quiet > /dev/null 2>&1; then
             MISSING_SECRETS+=("${API_KEY_SECRET}")
-          fi
-          
-          # Services that call pf-svc-reference must have PF_SVC_API_KEY.
-          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ]; then
-            if ! gcloud secrets describe PF_SVC_API_KEY --quiet > /dev/null 2>&1; then
-              MISSING_SECRETS+=("PF_SVC_API_KEY")
-            fi
           fi
           
           # For pf-svc-reference, also check the Google Drive CSV export secret.
@@ -557,19 +549,16 @@ jobs:
           # Extract the service name without 'pf-' prefix (pf-svc-reference -> RATES, pf-svc-income -> SVC_INCOME)
           SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
           SERVICE_UPPER=$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')
-          if [ "${{ inputs.repo_name }}" = "pf-svc-income" ]; then
-            API_KEY_SECRET="PF_SVC_API_KEY"
-          elif [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            API_KEY_SECRET="PF_SVC_API_KEY"
-          else
-            API_KEY_SECRET="PF_${SERVICE_UPPER}_API_KEY"
-          fi
+          API_KEY_SECRET="${{ inputs.api_key_secret_name }}"
           if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
             DATABASE_ENV="PF_SVC_REFERENCE_DATABASE_URL"
           else
             DATABASE_ENV="PF_SVC_INCOME_DATABASE_URL"
           fi
-          SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest,${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
+          SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest"
+          if [ -n "${API_KEY_SECRET}" ]; then
+            SECRETS_ARG="${SECRETS_ARG},${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
+          fi
 
 
           # Google Drive CSV export credentials for pf-svc-reference only (powers
