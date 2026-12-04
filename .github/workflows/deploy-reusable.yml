@@ -618,6 +618,9 @@ jobs:
           GCLOUD_CMD="$GCLOUD_CMD --cpu=1"
           GCLOUD_CMD="$GCLOUD_CMD --port=8080"
           GCLOUD_CMD="$GCLOUD_CMD --set-secrets=${SECRETS_ARG}"
+          if [ -z "${API_KEY_SECRET}" ]; then
+            GCLOUD_CMD="$GCLOUD_CMD --remove-secrets=PF_SVC_API_KEY"
+          fi
           GCLOUD_CMD="$GCLOUD_CMD --set-env-vars=${ENV_VARS_ARG}"
           GCLOUD_CMD="$GCLOUD_CMD --quiet"
           
