@@ -164,10 +164,9 @@ Documentation-only, formatting-only, and mechanical refactor changes do not requ
 ## Legacy rollback compatibility
 
 The reusable workflows retain explicit `pf-svc-income` branches only for the
-HIST-007 rollback window. `pf-svc-income` is the active service identity and
-uses `PF_SVC_API_KEY`; the legacy `PF_SVC_API_KEY` path must not be
-used for new deployments. Remove those legacy branches after the rollback
-window is closed and its evidence is recorded.
+HIST-007 rollback window. Remove those legacy branches after the rollback
+window is closed and its evidence is recorded. Current income deployments use
+Google identity tokens and trusted user context rather than a client API-key secret.
 
 ## Maintenance Guidelines
 
