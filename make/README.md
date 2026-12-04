@@ -106,14 +106,13 @@ import-data:
     PYTHONPATH=src "$(VENV)/bin/python" -m my_service.cli import "$(DATA_FILE)"
 ```
 
-## Overriding generated .env values (API keys, corporate URLs, etc.)
+## Overriding generated .env values (corporate URLs, etc.)
 
 Every per-service `env-write` target (and the shared `pf_corporate_tooling_env_block`
 helper it calls into) accepts overrides as **`make` command-line arguments**, e.g.:
 
 ```bash
-make PF_SVC_API_KEY="$(openssl rand -hex 32)" \
-     CORPORATIVE_PIP_INDEX="https://..." \
+make CORPORATIVE_PIP_INDEX="https://..." \
      env-write
 ```
 

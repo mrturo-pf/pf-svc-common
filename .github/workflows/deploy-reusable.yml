@@ -525,9 +525,8 @@ jobs:
           docker push ${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
           docker push ${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:latest
 
-      # Deploy the new service revision.
-      # Secret names follow convention: PF_<UPPERCASE_REPO_NAME>_API_KEY
-      # e.g., pf-svc-reference and pf-svc-income → PF_SVC_API_KEY
+      # Deploy the new service revision. An optional legacy API-key secret can
+      # still be supplied by services that have not completed that migration.
       - name: Deploy to Cloud Run
         id: deploy
         run: |
@@ -543,10 +542,9 @@ jobs:
           IMAGE="${IMAGE_REPOSITORY}@${IMAGE_DIGEST}"
           echo "Deploying immutable image: ${IMAGE}"
           
-          # Secret Manager secrets
-          # Always include PF_SVC_INCOME_DATABASE_URL
-          # API key follows naming convention: PF_<UPPERCASE_REPO_NAME>_API_KEY
-          # Extract the service name without 'pf-' prefix (pf-svc-reference -> RATES, pf-svc-income -> SVC_INCOME)
+          # Secret Manager secrets. Always include the service database URL;
+          # optionally include a legacy API-key secret for a consumer that still
+          # requires it.
           SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
           SERVICE_UPPER=$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')
           API_KEY_SECRET="${{ inputs.api_key_secret_name }}"
