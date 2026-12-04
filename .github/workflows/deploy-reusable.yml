@@ -618,10 +618,10 @@ jobs:
           GCLOUD_CMD="$GCLOUD_CMD --cpu=1"
           GCLOUD_CMD="$GCLOUD_CMD --port=8080"
           if [ -z "${API_KEY_SECRET}" ]; then
-            echo "Removing retired PF_SVC_API_KEY binding before deployment..."
+            echo "Clearing stale secret bindings before deployment..."
             gcloud run services update "${SERVICE_NAME}" \
               --region="${REGION}" \
-              --remove-secrets=PF_SVC_API_KEY \
+              --clear-secrets \
               --quiet
           fi
           GCLOUD_CMD="$GCLOUD_CMD --set-secrets=${SECRETS_ARG}"
