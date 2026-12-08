@@ -797,21 +797,8 @@ jobs:
           service_account: ${{ inputs.deployer_service_account }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
 
-      - name: Mint Cloud Run smoke-test identity token
-        id: smoke-token
-        if: inputs.smoke_requires_auth
-        uses: google-github-actions/auth@v3
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-          workload_identity_provider: ${{ inputs.workload_identity_provider }}
-          service_account: ${{ inputs.deployer_service_account }}
-          token_format: id_token
-          id_token_audience: ${{ needs.deploy.outputs.service_url }}
-
       - name: Verify /health reports ok, the right service, and a fresh uptime
         if: always()
-        env:
-          SMOKE_ID_TOKEN: ${{ steps.smoke-token.outputs.id_token }}
         run: |
           set -euo pipefail
 
@@ -823,11 +810,12 @@ jobs:
 
           AUTH_ARGS=()
           if [[ "${{ inputs.smoke_requires_auth }}" == "true" ]]; then
-            if [[ -z "${SMOKE_ID_TOKEN}" ]]; then
+            TOKEN=$(gcloud auth print-identity-token --audiences="${SERVICE_URL}")
+            if [[ -z "${TOKEN}" ]]; then
               echo "ERROR: smoke-test identity token was not minted"
               exit 1
             fi
-            AUTH_ARGS=(--header "Authorization: Bearer ${SMOKE_ID_TOKEN}")
+            AUTH_ARGS=(--header "Authorization: Bearer ${TOKEN}")
           fi
           # Cloud Run routes 100% of traffic to the new revision the moment
           # 'gcloud run deploy' returns, and with min-instances=0 the very
