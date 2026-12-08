@@ -810,7 +810,7 @@ jobs:
 
           AUTH_ARGS=()
           if [[ "${{ inputs.smoke_requires_auth }}" == "true" ]]; then
-            TOKEN=$(gcloud auth print-identity-token --audiences="${SERVICE_URL}")
+            TOKEN=$(gcloud auth print-identity-token --impersonate-service-account="${{ inputs.deployer_service_account }}" --audiences="${SERVICE_URL}")
             if [[ -z "${TOKEN}" ]]; then
               echo "ERROR: smoke-test identity token was not minted"
               exit 1
