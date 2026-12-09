@@ -3,7 +3,7 @@
   "info": {
     "title": "PF backend gateway proxy route map",
     "description": "Explicit routes through the scale-to-zero pf-svc-gateway-proxy.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "securityDefinitions": {
     "gateway_api_key": {
@@ -11,6 +11,14 @@
       "name": "X-API-Key",
       "in": "header",
       "description": "Consumer API key validated by Google Cloud API Gateway."
+    },
+    "identity_platform_jwt": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://accounts.google.com/o/oauth2/auth",
+      "x-google-issuer": "https://securetoken.google.com/coreassistant-474022",
+      "x-google-jwks_uri": "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+      "x-google-audiences": "coreassistant-474022"
     }
   },
   "security": [
@@ -2521,6 +2529,790 @@
         "security": [
           {
             "gateway_api_key": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces": {
+      "get": {
+        "operationId": "user_get_list_workspaces",
+        "summary": "List Workspaces",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "user_post_create_workspace",
+        "summary": "Create Workspace",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}": {
+      "get": {
+        "operationId": "user_get_get_workspace",
+        "summary": "Get Workspace",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/archive": {
+      "patch": {
+        "operationId": "user_patch_archive_workspace",
+        "summary": "Archive Workspace",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/me/deactivate": {
+      "post": {
+        "operationId": "user_post_deactivate_self",
+        "summary": "Deactivate Self",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/invitations": {
+      "post": {
+        "operationId": "user_post_create_invitation",
+        "summary": "Create Invitation",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/invitations/accept": {
+      "post": {
+        "operationId": "user_post_accept_invitation",
+        "summary": "Accept Invitation",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/members": {
+      "get": {
+        "operationId": "user_get_list_members",
+        "summary": "List Members",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/members/{user_id}/promote": {
+      "post": {
+        "operationId": "user_post_promote_member",
+        "summary": "Promote Member",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/members/{user_id}/demote": {
+      "post": {
+        "operationId": "user_post_demote_member",
+        "summary": "Demote Member",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/members/{user_id}": {
+      "delete": {
+        "operationId": "user_delete_remove_member",
+        "summary": "Remove Member",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
+          }
+        ]
+      }
+    },
+    "/user/workspaces/{workspace_id}/members/leave": {
+      "post": {
+        "operationId": "user_post_leave_workspace",
+        "summary": "Leave Workspace",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response."
+          },
+          "201": {
+            "description": "Created."
+          },
+          "204": {
+            "description": "No content."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "409": {
+            "description": "Conflict."
+          },
+          "422": {
+            "description": "Validation error."
+          },
+          "500": {
+            "description": "Backend failure."
+          },
+          "502": {
+            "description": "Backend unavailable."
+          }
+        },
+        "security": [
+          {
+            "identity_platform_jwt": []
           }
         ]
       }
