@@ -9,8 +9,11 @@ concept described by IMP-016.
 https://pf-svc-88uq0qjn.uc.gateway.dev
 ```
 
-The facade routes `/reference/*` and `/income/*` through `pf-svc-gateway-proxy` to the
-corresponding Cloud Run service. Direct Cloud Run URLs remain rollback paths.
+The facade routes `/reference/*`, `/income/*`, and user business `/user/*` paths through
+`pf-svc-gateway-proxy` to the corresponding Cloud Run service. The user service's
+`/internal/v1/identity/introspect` endpoint is deliberately absent from the gateway route
+map and is callable only by the proxy runtime identity. Direct Cloud Run URLs remain
+rollback paths.
 
 ## Current proof of concept
 
@@ -21,6 +24,9 @@ GET /reference/health
 GET /income/health
 GET /reference/monetary-units
 GET /income/payroll
+GET /user/workspaces
+POST /user/workspaces
+POST /user/me/deactivate
 ```
 
 The approved migration config uses the generated `gateway.dev` hostname and keeps the
@@ -31,10 +37,12 @@ application `X-API-Key` remains a temporary compatibility header until backend s
 stop requiring it. Direct Cloud Run URLs remain IAM-protected rollback paths.
 
 The backend service account used by API Gateway must have only the required
-`roles/run.invoker` permissions. Do not add API keys, credentials, or tokens to this
-repository. The gateway configuration uses an explicit 30-second backend deadline for
-this health/read-only proof of concept. It is a facade proof of concept, not authorization
-to lock down direct Cloud Run invocation.
+`roles/run.invoker` permissions. The proxy runtime service account receives `roles/run.invoker`
+on `pf-svc-user` for both business forwarding and private introspection; API Gateway never
+receives access to the user service directly. Do not add API keys, credentials, or tokens to
+this repository. The gateway configuration uses an explicit 30-second backend deadline for
+this facade. It is not authorization to lock down direct Cloud Run invocation without the
+corresponding IAM and rollback evidence.
 
 ## Cost and rollout
 
