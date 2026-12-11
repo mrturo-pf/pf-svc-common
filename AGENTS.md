@@ -58,7 +58,7 @@ Changes to shared infrastructure are cross-repository changes:
 3. Run the relevant checks in each affected consumer before delivery.
 4. Update `README.md` or the focused documentation when integration behavior changes.
 
-The reusable workflows retain explicit `pf-svc-income` branches only for the HIST-007
+The reusable workflows retain explicit `pf-svc-income` branches only for the
 rollback window. Remove them after that window is closed and its evidence is recorded.
 Current income deployments use Google identity tokens and trusted user context rather
 than a client API-key secret.

@@ -1,7 +1,7 @@
 # PF API Gateway facade
 
 This directory contains the reviewed OpenAPI inputs for the GCP API Gateway proof of
-concept described by IMP-016.
+concept.
 
 ## Current gateway
 
