@@ -1,31 +1,10 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "PF backend gateway proxy route map",
-    "description": "Explicit routes through the scale-to-zero pf-svc-gateway-proxy.",
-    "version": "0.3.0"
+    "title": "PF public service gateway",
+    "version": "2026-12-03",
+    "description": "Explicit PF service routes through the scale-to-zero gateway proxy."
   },
-  "securityDefinitions": {
-    "gateway_api_key": {
-      "type": "apiKey",
-      "name": "X-API-Key",
-      "in": "header",
-      "description": "Consumer API key validated by Google Cloud API Gateway."
-    },
-    "identity_platform_jwt": {
-      "type": "oauth2",
-      "flow": "implicit",
-      "authorizationUrl": "https://accounts.google.com/o/oauth2/auth",
-      "x-google-issuer": "https://securetoken.google.com/coreassistant-474022",
-      "x-google-jwks_uri": "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
-      "x-google-audiences": "coreassistant-474022"
-    }
-  },
-  "security": [
-    {
-      "gateway_api_key": []
-    }
-  ],
   "schemes": [
     "https"
   ],
@@ -47,9 +26,8 @@
         ],
         "x-google-backend": {
           "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
         "responses": {
           "200": {
@@ -65,3189 +43,1715 @@
         "security": []
       }
     },
-    "/reference/economic-indices": {
-      "get": {
-        "operationId": "reference_get_economic_indices",
-        "summary": "List Economic Indices",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/economic-indices/refresh": {
-      "post": {
-        "operationId": "reference_post_economic_indices_refresh",
-        "summary": "Refresh Economic Indices",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/economic-indices/value": {
-      "get": {
-        "operationId": "reference_get_economic_indices_value",
-        "summary": "Get Economic Index Value",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/economic-indices/values": {
-      "post": {
-        "operationId": "reference_post_economic_indices_values",
-        "summary": "Get Economic Index Values",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exchange-rates": {
-      "get": {
-        "operationId": "reference_get_exchange_rates",
-        "summary": "List Exchange Rates",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exchange-rates/refresh": {
-      "post": {
-        "operationId": "reference_post_exchange_rates_refresh",
-        "summary": "Refresh Exchange Rates",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exchange-rates/value": {
-      "get": {
-        "operationId": "reference_get_exchange_rates_value",
-        "summary": "Get Exchange Rate Value",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exchange-rates/values": {
-      "post": {
-        "operationId": "reference_post_exchange_rates_values",
-        "summary": "Get Exchange Rate Values",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exports/financial-data": {
-      "post": {
-        "operationId": "reference_post_exports_financial_data",
-        "summary": "Export Financial Data",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exports/jobs": {
-      "get": {
-        "operationId": "reference_get_exports_jobs",
-        "summary": "List Export Jobs",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exports/jobs/stop": {
-      "post": {
-        "operationId": "reference_post_exports_jobs_stop",
-        "summary": "Stop All Export Jobs",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exports/jobs/{job_id}": {
-      "get": {
-        "operationId": "reference_get_exports_jobs_job_id",
-        "summary": "Get Export Job",
-        "parameters": [
-          {
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/exports/jobs/{job_id}/stop": {
-      "post": {
-        "operationId": "reference_post_exports_jobs_job_id_stop",
-        "summary": "Stop Export Job",
-        "parameters": [
-          {
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/income-tax-brackets": {
-      "get": {
-        "operationId": "reference_get_income_tax_brackets",
-        "summary": "Get Income Tax Bracket",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/income-tax-brackets/list": {
-      "get": {
-        "operationId": "reference_get_income_tax_brackets_list",
-        "summary": "List Income Tax Brackets",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/income-tax-brackets/refresh": {
-      "post": {
-        "operationId": "reference_post_income_tax_brackets_refresh",
-        "summary": "Refresh Income Tax Brackets",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/monetary-units": {
-      "get": {
-        "operationId": "reference_get_monetary_units",
-        "summary": "List Monetary Units",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
-    "/reference/sync": {
-      "post": {
-        "operationId": "reference_post_sync",
-        "summary": "Sync Market Data",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 300.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      }
-    },
     "/income/payroll": {
-      "delete": {
-        "operationId": "income_delete_payroll",
-        "summary": "Delete Payroll Periods",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      },
       "get": {
-        "operationId": "income_get_payroll",
-        "summary": "List Payroll Periods",
+        "operationId": "Income_get_payroll",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
+        }
+      },
+      "delete": {
+        "operationId": "Income_delete_payroll",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
-        "security": [
+        "parameters": [
           {
-            "gateway_api_key": []
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
       }
     },
     "/income/payroll/contracts": {
-      "delete": {
-        "operationId": "income_delete_payroll_contracts",
-        "summary": "Delete Contracts",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      },
       "get": {
-        "operationId": "income_get_payroll_contracts",
-        "summary": "List Contracts",
+        "operationId": "Income_get_payroll_contracts",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
+        }
+      },
+      "delete": {
+        "operationId": "Income_delete_payroll_contracts",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
-        "security": [
+        "parameters": [
           {
-            "gateway_api_key": []
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
       },
       "post": {
-        "operationId": "income_post_payroll_contracts",
-        "summary": "Maintain Contracts",
+        "operationId": "Income_post_payroll_contracts",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/employers": {
-      "delete": {
-        "operationId": "income_delete_payroll_employers",
-        "summary": "Delete Employers",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      },
       "get": {
-        "operationId": "income_get_payroll_employers",
-        "summary": "List Employers",
+        "operationId": "Income_get_payroll_employers",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
+        }
+      },
+      "delete": {
+        "operationId": "Income_delete_payroll_employers",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
-        "security": [
+        "parameters": [
           {
-            "gateway_api_key": []
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
       },
       "post": {
-        "operationId": "income_post_payroll_employers",
-        "summary": "Maintain Employers",
+        "operationId": "Income_post_payroll_employers",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/import/json": {
       "post": {
-        "operationId": "income_post_payroll_import_json",
-        "summary": "Import Payroll Rows",
+        "operationId": "Income_post_payroll_import_json",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/import/spreadsheet": {
       "post": {
-        "operationId": "income_post_payroll_import_spreadsheet",
-        "summary": "Import Payroll",
+        "operationId": "Income_post_payroll_import_spreadsheet",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/pdf-preview": {
       "post": {
-        "operationId": "income_post_payroll_pdf_preview",
-        "summary": "Preview Pdf Import",
+        "operationId": "Income_post_payroll_pdf_preview",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/spreadsheet": {
       "get": {
-        "operationId": "income_get_payroll_spreadsheet",
-        "summary": "Get Payroll Spreadsheet",
+        "operationId": "Income_get_payroll_spreadsheet",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/spreadsheet/template": {
       "get": {
-        "operationId": "income_get_payroll_spreadsheet_template",
-        "summary": "Get Payroll Spreadsheet Template",
+        "operationId": "Income_get_payroll_spreadsheet_template",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/templates": {
       "get": {
-        "operationId": "income_get_payroll_templates",
-        "summary": "List Templates",
+        "operationId": "Income_get_payroll_templates",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       },
       "post": {
-        "operationId": "income_post_payroll_templates",
-        "summary": "Create Template",
+        "operationId": "Income_post_payroll_templates",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/templates/{template_id}": {
-      "delete": {
-        "operationId": "income_delete_payroll_templates_template_id",
-        "summary": "Deactivate Template",
-        "parameters": [
-          {
-            "name": "template_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      },
       "get": {
-        "operationId": "income_get_payroll_templates_template_id",
-        "summary": "Get Template",
+        "operationId": "Income_get_payroll_templates_template_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
-          {
-            "name": "template_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
+        }
+      },
+      "delete": {
+        "operationId": "Income_delete_payroll_templates_template_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
-        "security": [
+        "parameters": [
           {
-            "gateway_api_key": []
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "type": "string",
+            "required": true
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
       },
       "put": {
-        "operationId": "income_put_payroll_templates_template_id",
-        "summary": "Update Template",
+        "operationId": "Income_put_payroll_templates_template_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
-          {
-            "name": "template_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/payroll/{period_id}": {
-      "delete": {
-        "operationId": "income_delete_payroll_period_id",
-        "summary": "Delete Payroll Period",
-        "parameters": [
-          {
-            "name": "period_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
-      },
       "get": {
-        "operationId": "income_get_payroll_period_id",
-        "summary": "Get Payroll Period",
+        "operationId": "Income_get_payroll_period_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
-          {
-            "name": "period_id",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          },
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "period_id",
+            "in": "path",
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
+        }
+      },
+      "delete": {
+        "operationId": "Income_delete_payroll_period_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
         },
-        "security": [
+        "parameters": [
           {
-            "gateway_api_key": []
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "period_id",
+            "in": "path",
+            "type": "string",
+            "required": true
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
       }
     },
     "/income/reference-data/contribution-caps": {
       "get": {
-        "operationId": "income_get_reference_data_contribution_caps",
-        "summary": "List Contribution Caps",
+        "operationId": "Income_get_reference_data_contribution_caps",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/reference-data/health-institutions": {
       "get": {
-        "operationId": "income_get_reference_data_health_institutions",
-        "summary": "List Health Institutions",
+        "operationId": "Income_get_reference_data_health_institutions",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/reference-data/health-plans": {
       "get": {
-        "operationId": "income_get_reference_data_health_plans",
-        "summary": "List Health Plans",
+        "operationId": "Income_get_reference_data_health_plans",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/reference-data/payroll-concepts": {
       "get": {
-        "operationId": "income_get_reference_data_payroll_concepts",
-        "summary": "List Payroll Concepts",
+        "operationId": "Income_get_reference_data_payroll_concepts",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/reference-data/pension-institutions": {
       "get": {
-        "operationId": "income_get_reference_data_pension_institutions",
-        "summary": "List Pension Institutions",
+        "operationId": "Income_get_reference_data_pension_institutions",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
+            "description": "Successful response"
           }
-        },
-        "security": [
-          {
-            "gateway_api_key": []
-          }
-        ]
+        }
       }
     },
     "/income/reference-data/pension-plans": {
       "get": {
-        "operationId": "income_get_reference_data_pension_plans",
-        "summary": "List Pension Plans",
+        "operationId": "Income_get_reference_data_pension_plans",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "X-API-Key",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/economic-indices": {
+      "get": {
+        "operationId": "Reference_get_economic_indices",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "400": {
-            "description": "Invalid request."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/economic-indices/refresh": {
+      "post": {
+        "operationId": "Reference_post_economic_indices_refresh",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "401": {
-            "description": "Authentication required."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/economic-indices/value": {
+      "get": {
+        "operationId": "Reference_get_economic_indices_value",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "403": {
-            "description": "Forbidden."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/economic-indices/values": {
+      "post": {
+        "operationId": "Reference_post_economic_indices_values",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "404": {
-            "description": "Not found."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exchange-rates": {
+      "get": {
+        "operationId": "Reference_get_exchange_rates",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "422": {
-            "description": "Validation error."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exchange-rates/refresh": {
+      "post": {
+        "operationId": "Reference_post_exchange_rates_refresh",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
           },
-          "500": {
-            "description": "Backend failure."
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exchange-rates/value": {
+      "get": {
+        "operationId": "Reference_get_exchange_rates_value",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exchange-rates/values": {
+      "post": {
+        "operationId": "Reference_post_exchange_rates_values",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exports/financial-data": {
+      "post": {
+        "operationId": "Reference_post_exports_financial_data",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exports/jobs": {
+      "get": {
+        "operationId": "Reference_get_exports_jobs",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exports/jobs/stop": {
+      "post": {
+        "operationId": "Reference_post_exports_jobs_stop",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exports/jobs/{job_id}": {
+      "get": {
+        "operationId": "Reference_get_exports_jobs_job_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "job_id",
+            "in": "path",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/exports/jobs/{job_id}/stop": {
+      "post": {
+        "operationId": "Reference_post_exports_jobs_job_id_stop",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "job_id",
+            "in": "path",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/income-tax-brackets": {
+      "get": {
+        "operationId": "Reference_get_income_tax_brackets",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/income-tax-brackets/list": {
+      "get": {
+        "operationId": "Reference_get_income_tax_brackets_list",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/income-tax-brackets/refresh": {
+      "post": {
+        "operationId": "Reference_post_income_tax_brackets_refresh",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/monetary-units": {
+      "get": {
+        "operationId": "Reference_get_monetary_units",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/reference/sync": {
+      "post": {
+        "operationId": "Reference_post_sync",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
+    },
+    "/user/me/deactivate": {
+      "post": {
+        "operationId": "User_post_me_deactivate",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "gateway_api_key": []
+            "identity_platform": []
           }
         ]
       }
     },
     "/user/workspaces": {
-      "get": {
-        "operationId": "user_get_list_workspaces",
-        "summary": "List Workspaces",
+      "post": {
+        "operationId": "User_post_workspaces",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       },
-      "post": {
-        "operationId": "user_post_create_workspace",
-        "summary": "Create Workspace",
+      "get": {
+        "operationId": "User_get_workspaces",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
     "/user/workspaces/{workspace_id}": {
       "get": {
-        "operationId": "user_get_get_workspace",
-        "summary": "Get Workspace",
+        "operationId": "User_get_workspaces_workspace_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
     "/user/workspaces/{workspace_id}/archive": {
       "patch": {
-        "operationId": "user_patch_archive_workspace",
-        "summary": "Archive Workspace",
+        "operationId": "User_patch_workspaces_workspace_id_archive",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
-          }
-        ]
-      }
-    },
-    "/user/me/deactivate": {
-      "post": {
-        "operationId": "user_post_deactivate_self",
-        "summary": "Deactivate Self",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
-          }
-        },
-        "security": [
-          {
-            "identity_platform_jwt": []
-          }
-        ]
-      }
-    },
-    "/user/workspaces/{workspace_id}/invitations": {
-      "post": {
-        "operationId": "user_post_create_invitation",
-        "summary": "Create Invitation",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "workspace_id",
-            "in": "path",
-            "required": true,
-            "type": "integer"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
-          }
-        },
-        "security": [
-          {
-            "identity_platform_jwt": []
-          }
-        ]
-      }
-    },
-    "/user/invitations/accept": {
-      "post": {
-        "operationId": "user_post_accept_invitation",
-        "summary": "Accept Invitation",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
-          }
-        },
-        "security": [
-          {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
     "/user/workspaces/{workspace_id}/members": {
       "get": {
-        "operationId": "user_get_list_members",
-        "summary": "List Members",
+        "operationId": "User_get_workspaces_workspace_id_members",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
-    "/user/workspaces/{workspace_id}/members/{user_id}/promote": {
+    "/user/workspaces/{workspace_id}/members/{target_user_id}/promote": {
       "post": {
-        "operationId": "user_post_promote_member",
-        "summary": "Promote Member",
+        "operationId": "User_post_workspaces_workspace_id_members_target_user_id_promote",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           },
           {
-            "name": "user_id",
+            "name": "target_user_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
-    "/user/workspaces/{workspace_id}/members/{user_id}/demote": {
+    "/user/workspaces/{workspace_id}/members/{target_user_id}/demote": {
       "post": {
-        "operationId": "user_post_demote_member",
-        "summary": "Demote Member",
+        "operationId": "User_post_workspaces_workspace_id_members_target_user_id_demote",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           },
           {
-            "name": "user_id",
+            "name": "target_user_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
-    "/user/workspaces/{workspace_id}/members/{user_id}": {
+    "/user/workspaces/{workspace_id}/members/{target_user_id}": {
       "delete": {
-        "operationId": "user_delete_remove_member",
-        "summary": "Remove Member",
+        "operationId": "User_delete_workspaces_workspace_id_members_target_user_id",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           },
           {
-            "name": "user_id",
+            "name": "target_user_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
     },
     "/user/workspaces/{workspace_id}/members/leave": {
       "post": {
-        "operationId": "user_post_leave_workspace",
-        "summary": "Leave Workspace",
+        "operationId": "User_post_workspaces_workspace_id_members_leave",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
         "parameters": [
           {
             "name": "X-Request-ID",
             "in": "header",
-            "required": false,
-            "type": "string"
+            "type": "string",
+            "required": false
           },
           {
             "name": "workspace_id",
             "in": "path",
-            "required": true,
-            "type": "integer"
+            "type": "string",
+            "required": true
           }
         ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
         "responses": {
           "200": {
-            "description": "Successful response."
-          },
-          "201": {
-            "description": "Created."
-          },
-          "204": {
-            "description": "No content."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "409": {
-            "description": "Conflict."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          },
-          "502": {
-            "description": "Backend unavailable."
+            "description": "Successful response"
           }
         },
         "security": [
           {
-            "identity_platform_jwt": []
+            "identity_platform": []
           }
         ]
       }
+    },
+    "/user/workspaces/{workspace_id}/invitations": {
+      "post": {
+        "operationId": "User_post_workspaces_workspace_id_invitations",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "identity_platform": []
+          }
+        ]
+      }
+    },
+    "/user/invitations/accept": {
+      "post": {
+        "operationId": "User_post_invitations_accept",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS"
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "identity_platform": []
+          }
+        ]
+      }
+    }
+  },
+  "securityDefinitions": {
+    "identity_platform": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "",
+      "x-google-issuer": "https://securetoken.google.com/coreassistant-474022",
+      "x-google-jwks_uri": "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+      "x-google-audiences": "coreassistant-474022"
     }
   }
 }
