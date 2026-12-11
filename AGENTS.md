@@ -97,11 +97,9 @@ When a shared change affects a consumer, run that consumer's documented `make ch
 
 ## Gateway entry-point policy
 
-The GCP API Gateway plus `pf-svc-gateway-proxy` is the only approved production entry point
-for `pf-svc-*` traffic. Shared deployment/configuration changes must not publish direct
-Cloud Run URLs as consumer endpoints. Direct URLs are rollback/diagnostic paths only,
-and backend-to-backend integrations must migrate to the gateway facade before final
-access enforcement.
+Follow the root [gateway entry-point rule](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules). Shared deployment and configuration
+changes in this repository must not publish direct Cloud Run URLs as consumer
+endpoints.
 
 ## Cost and operational safety
 
@@ -116,15 +114,9 @@ consumers at the integration boundary.
 
 ## Git and GitHub operations
 
-- Work on a dedicated branch and submit changes through the repository's documented
-  review workflow.
-- Never commit, push, create branches, issues, or pull requests autonomously unless
-  the owner explicitly requests it.
-- Before any `gh` command, clear HTTP(S) proxy environment variables in the same shell
-  (`unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy`). See the root
-  [GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations) rules.
-
-- Never bypass TLS verification or expose credentials in commands or logs.
+Follow the root [contribution workflow](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#repository-contribution-workflow),
+[shared rules](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules), and [GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations). Never bypass TLS
+verification or expose credentials in commands or logs.
 
 ## Related documentation
 
