@@ -60,7 +60,7 @@ on:
   workflow_call:
     inputs:
       repo_name:
-        description: 'Repository checkout/package name (pf-svc-reference, pf-svc-income)'
+        description: 'Repository checkout/package name (pf-svc-reference, pf-svc-income, pf-svc-user)'
         required: true
         type: string
       service_name:
@@ -548,11 +548,9 @@ jobs:
           SERVICE_NAME_ONLY="$(echo "${{ inputs.repo_name }}" | sed 's/^pf-//')"
           SERVICE_UPPER=$(echo "${SERVICE_NAME_ONLY}" | tr '[:lower:]-' '[:upper:]_')
           API_KEY_SECRET="${{ inputs.api_key_secret_name }}"
-          if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            DATABASE_ENV="PF_SVC_REFERENCE_DATABASE_URL"
-          else
-            DATABASE_ENV="PF_SVC_INCOME_DATABASE_URL"
-          fi
+          # PF_SVC_<NAME>_DATABASE_URL, derived from the repository name
+          # (pf-svc-reference, pf-svc-income, pf-svc-user).
+          DATABASE_ENV="$(echo "${{ inputs.repo_name }}" | tr '[:lower:]-' '[:upper:]_')_DATABASE_URL"
           SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest"
           if [ -n "${API_KEY_SECRET}" ]; then
             SECRETS_ARG="${SECRETS_ARG},${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
