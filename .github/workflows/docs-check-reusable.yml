@@ -1,7 +1,7 @@
 name: Reusable / Documentation links
 
 # Called by every PF repository. Runs pf-svc-common's scripts/check_docs.py
-# against the caller's checkout. Strict since IMP-031 phase 5: any finding
+# against the caller's checkout: any finding
 # fails the job. Pass strict: false only for a documented, temporary exception.
 on:
   workflow_call:
