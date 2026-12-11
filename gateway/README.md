@@ -32,11 +32,12 @@ The approved migration config uses the generated `gateway.dev` hostname and keep
 proxy liveness operation (`GET /health`) keyless. Backend health (`/reference/health`,
 `/income/health`) is deliberately not exposed through the gateway; private backends use
 native Cloud Run startup and liveness probes on `/health`, configured in
-`deploy-reusable.yml`. Business operations use native Google API Gateway API-key
-security with the `X-Gateway-API-Key` header. API Gateway forwards original headers, so
-`pf-svc-gateway-proxy` removes that gateway-owned header before backend forwarding;
-application `X-API-Key` remains a temporary compatibility header until backend services
-stop requiring it. Direct Cloud Run URLs remain IAM-protected rollback paths.
+`deploy-reusable.yml`. The `/user/*` business operations are protected by the
+`identity_platform` security definition (Identity Platform JWT validated by API Gateway);
+income and reference operations are forwarded to `pf-svc-gateway-proxy`, which revalidates
+the user token and rejects unauthenticated requests (`USER_CONTEXT_REQUIRED=true`). The
+gateway API key was retired and is no longer part of the route map. Direct Cloud Run URLs
+remain IAM-protected rollback paths.
 
 The backend service account used by API Gateway must have only the required
 `roles/run.invoker` permissions. The proxy runtime service account receives `roles/run.invoker`
