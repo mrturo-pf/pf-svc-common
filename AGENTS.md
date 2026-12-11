@@ -13,7 +13,7 @@ validation scripts, templates, the reusable Cloud Run deployment workflow
 service and has no HTTP API or database ownership.
 
 It owns infrastructure intentionally consumed by more than one repository. The primary
-consumers are `pf-svc-reference` and `pf-svc-income`; the gateway route map is consumed
+consumers are `pf-svc-reference`, `pf-svc-income`, and `pf-svc-user`; the gateway route map is consumed
 by the API Gateway configuration for `pf-svc-gateway-proxy`. Service-specific business
 logic belongs in the consuming service repository.
 
