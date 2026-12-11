@@ -120,11 +120,9 @@ consumers at the integration boundary.
   review workflow.
 - Never commit, push, create branches, issues, or pull requests autonomously unless
   the owner explicitly requests it.
-- Before any GitHub interaction using `gh`, run:
-
-  ```bash
-  source "$HOME/Documents/scripts/unset_proxies.sh"
-  ```
+- Before any `gh` command, clear HTTP(S) proxy environment variables in the same shell
+  (`unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy`). See the root
+  [GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations) rules.
 
 - Never bypass TLS verification or expose credentials in commands or logs.
 
