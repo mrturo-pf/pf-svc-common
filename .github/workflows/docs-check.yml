@@ -1,0 +1,22 @@
+name: CI / Documentation links
+
+# pf-svc-common runs its own checkout of the checker so pull requests that
+# change check_docs.py validate the proposed version, not main.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  docs-links:
+    name: Documentation links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/tests
+      - name: Check links and local references
+        run: python3 scripts/check_docs.py --root .

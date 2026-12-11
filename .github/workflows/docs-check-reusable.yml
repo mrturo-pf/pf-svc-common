@@ -1,0 +1,28 @@
+name: Reusable / Documentation links
+
+# Called by every PF repository. Runs pf-svc-common's scripts/check_docs.py
+# against the caller's checkout. Advisory until IMP-031 promotes it to a
+# required check: findings are reported as warnings and the job passes.
+on:
+  workflow_call:
+    inputs:
+      strict:
+        description: Fail the job when findings exist.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  docs-links:
+    name: Documentation links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: mrturo-pf/pf-svc-common
+          path: .pf-svc-common
+      - name: Check links and local references
+        run: python3 .pf-svc-common/scripts/check_docs.py --root . ${{ inputs.strict && '--strict' || '' }}
