@@ -109,7 +109,7 @@ Follow the root
 [shared rules](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules)
 (including language and versioning), and
 [GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations).
-Required check: `Documentation language`. Never bypass TLS verification or expose
+Required checks: `Documentation language` and `Documentation links`. Never bypass TLS verification or expose
 credentials in commands or logs.
 
 ## References
