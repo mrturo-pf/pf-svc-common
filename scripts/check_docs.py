@@ -3,7 +3,9 @@
 
 Checks the git-tracked files of one repository:
 
-* ``broken-link``: a relative Markdown link points to a file that does not exist;
+* ``broken-link``: a relative Markdown link points to a path that is not tracked in
+  this repository (a file that exists only in a local workspace counts as broken,
+  so results match CI and GitHub rendering);
 * ``broken-anchor``: a link fragment does not match a heading in the target
   Markdown file (GitHub heading slugs);
 * ``local-reference``: a tracked text file contains a maintainer-local absolute
@@ -113,7 +115,21 @@ def is_text(rel: str) -> bool:
     return path.suffix in TEXT_SUFFIXES or path.name in TEXT_NAMES
 
 
-def check_links(root: Path, rel: str, text: str, cache: dict[Path, set[str]]) -> list[Finding]:
+def tracked_paths(files: list[str]) -> set[str]:
+    """Return tracked files plus every directory that contains a tracked file."""
+    paths = set(files)
+    for rel in files:
+        parent = Path(rel).parent
+        while str(parent) not in (".", ""):
+            paths.add(parent.as_posix())
+            parent = parent.parent
+    paths.add("")
+    return paths
+
+
+def check_links(
+    root: Path, rel: str, text: str, cache: dict[Path, set[str]], tracked: set[str]
+) -> list[Finding]:
     findings: list[Finding] = []
     source = root / rel
     for number, line in enumerate(strip_code(text.splitlines()), start=1):
@@ -124,7 +140,14 @@ def check_links(root: Path, rel: str, text: str, cache: dict[Path, set[str]]) ->
             if path_part:
                 resolved = (root / path_part.lstrip("/")) if path_part.startswith("/") else (source.parent / path_part)
                 resolved = Path(os.path.normpath(resolved))
-                if not resolved.exists():
+                try:
+                    inside = resolved.relative_to(root).as_posix()
+                except ValueError:
+                    findings.append(Finding(rel, number, "broken-link", f"{target} (outside the repository)"))
+                    continue
+                if inside == ".":
+                    inside = ""
+                if inside not in tracked:
                     findings.append(Finding(rel, number, "broken-link", target))
                     continue
             else:
@@ -153,12 +176,14 @@ def check_local_references(rel: str, text: str) -> list[Finding]:
 def check_repository(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     cache: dict[Path, set[str]] = {}
-    for rel in tracked_files(root):
+    files = tracked_files(root)
+    tracked = tracked_paths(files)
+    for rel in files:
         if not is_text(rel) or not (root / rel).is_file():
             continue
         text = (root / rel).read_text(encoding="utf-8", errors="replace")
         if rel.endswith(".md"):
-            findings.extend(check_links(root, rel, text, cache))
+            findings.extend(check_links(root, rel, text, cache, tracked))
         findings.extend(check_local_references(rel, text))
     return findings
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -63,6 +65,22 @@ class LinkTests(unittest.TestCase):
         root = make_repo({"README.md": "`[a](missing.md)`\n```\n[b](missing.md)\n```\n"})
         self.assertEqual(check_docs.check_repository(root), [])
 
+    def test_untracked_target_is_reported_even_if_it_exists_on_disk(self) -> None:
+        root = make_repo({"README.md": "[m](modules/other/AGENTS.md)\n"})
+        (root / "modules/other").mkdir(parents=True)
+        (root / "modules/other/AGENTS.md").write_text("# Other\n", encoding="utf-8")
+        self.assertEqual(kinds(check_docs.check_repository(root)), ["broken-link"])
+
+    def test_link_outside_repository_is_reported(self) -> None:
+        root = make_repo({"docs/a.md": "[s](../../outside/README.md)\n"})
+        findings = check_docs.check_repository(root)
+        self.assertEqual(kinds(findings), ["broken-link"])
+        self.assertIn("outside the repository", findings[0].detail)
+
+    def test_link_to_tracked_directory_passes(self) -> None:
+        root = make_repo({"README.md": "[d](docs/)\n", "docs/a.md": "# A\n"})
+        self.assertEqual(check_docs.check_repository(root), [])
+
     def test_repository_root_relative_link(self) -> None:
         root = make_repo({"docs/a.md": "[r](/README.md)\n", "README.md": "# R\n"})
         self.assertEqual(check_docs.check_repository(root), [])
@@ -96,8 +114,10 @@ class IgnoreMarkerTests(unittest.TestCase):
 class ExitCodeTests(unittest.TestCase):
     def test_advisory_mode_exits_zero_and_strict_exits_one(self) -> None:
         root = make_repo({"README.md": "[a](missing.md)\n"})
-        self.assertEqual(check_docs.main(["--root", str(root)]), 0)
-        self.assertEqual(check_docs.main(["--root", str(root), "--strict"]), 1)
+        # Silence output so CI does not render fixture findings as annotations.
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(check_docs.main(["--root", str(root)]), 0)
+            self.assertEqual(check_docs.main(["--root", str(root), "--strict"]), 1)
 
 
 if __name__ == "__main__":
