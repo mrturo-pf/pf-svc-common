@@ -71,9 +71,9 @@ class LinkTests(unittest.TestCase):
 class LocalReferenceTests(unittest.TestCase):
     def test_home_paths_are_reported_in_tracked_text_files(self) -> None:
         root = make_repo({
-            "README.md": "Clone into /Users/someone/Documents/pf\n",
-            "scripts/run.sh": 'source "$HOME/Documents/scripts/helper.sh"\n',
-            "ci.yml": "path: /home/alice/work\n",
+            "README.md": "Clone into /Users/someone/Documents/pf\n",  # check-docs: ignore
+            "scripts/run.sh": 'source "$HOME/Documents/scripts/helper.sh"\n',  # check-docs: ignore
+            "ci.yml": "path: /home/alice/work\n",  # check-docs: ignore
         })
         self.assertEqual(kinds(check_docs.check_repository(root)), ["local-reference"] * 3)
 
@@ -81,6 +81,14 @@ class LocalReferenceTests(unittest.TestCase):
         root = make_repo({
             "README.md": "Example: /Users/<name>/Documents/... and /home/runner/work and ~/.bashrc\n"
                          "See https://script.google.com/u/0/home/projects/abc/edit\n",
+        })
+        self.assertEqual(check_docs.check_repository(root), [])
+
+
+class IgnoreMarkerTests(unittest.TestCase):
+    def test_marked_lines_are_exempt_from_local_reference_check(self) -> None:
+        root = make_repo({
+            "notes.md": "pattern /Users/x/ here  <!-- check-docs: ignore -->\n",  # check-docs: ignore
         })
         self.assertEqual(check_docs.check_repository(root), [])
 
