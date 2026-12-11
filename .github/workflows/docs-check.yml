@@ -19,4 +19,4 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest discover -s scripts/tests
       - name: Check links and local references
-        run: python3 scripts/check_docs.py --root .
+        run: python3 scripts/check_docs.py --root . --strict

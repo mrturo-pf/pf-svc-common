@@ -1,15 +1,15 @@
 name: Reusable / Documentation links
 
 # Called by every PF repository. Runs pf-svc-common's scripts/check_docs.py
-# against the caller's checkout. Advisory until IMP-031 promotes it to a
-# required check: findings are reported as warnings and the job passes.
+# against the caller's checkout. Strict since IMP-031 phase 5: any finding
+# fails the job. Pass strict: false only for a documented, temporary exception.
 on:
   workflow_call:
     inputs:
       strict:
         description: Fail the job when findings exist.
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
