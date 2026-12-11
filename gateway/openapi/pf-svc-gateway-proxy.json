@@ -33,6 +33,38 @@
     "application/json"
   ],
   "paths": {
+    "/health": {
+      "get": {
+        "operationId": "proxy_get_health",
+        "summary": "Proxy Liveness",
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 30.0,
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
+        },
+        "responses": {
+          "200": {
+            "description": "Proxy is alive."
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "500": {
+            "description": "Backend failure."
+          }
+        },
+        "security": []
+      }
+    },
     "/reference/economic-indices": {
       "get": {
         "operationId": "reference_get_economic_indices",
@@ -747,56 +779,6 @@
         ]
       }
     },
-    "/reference/health": {
-      "get": {
-        "operationId": "reference_get_health",
-        "summary": "Health",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": []
-      }
-    },
     "/reference/income-tax-brackets": {
       "get": {
         "operationId": "reference_get_income_tax_brackets",
@@ -1065,56 +1047,6 @@
             "gateway_api_key": []
           }
         ]
-      }
-    },
-    "/income/health": {
-      "get": {
-        "operationId": "income_get_health",
-        "summary": "Health",
-        "parameters": [
-          {
-            "name": "X-Request-ID",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "X-API-Key",
-            "in": "header",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "x-google-backend": {
-          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
-          "path_translation": "APPEND_PATH_TO_ADDRESS",
-          "deadline": 30.0,
-          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app"
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response."
-          },
-          "400": {
-            "description": "Invalid request."
-          },
-          "401": {
-            "description": "Authentication required."
-          },
-          "403": {
-            "description": "Forbidden."
-          },
-          "404": {
-            "description": "Not found."
-          },
-          "422": {
-            "description": "Validation error."
-          },
-          "500": {
-            "description": "Backend failure."
-          }
-        },
-        "security": []
       }
     },
     "/income/payroll": {

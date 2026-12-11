@@ -613,6 +613,16 @@ jobs:
           GCLOUD_CMD="$GCLOUD_CMD --memory=512Mi"
           GCLOUD_CMD="$GCLOUD_CMD --cpu=1"
           GCLOUD_CMD="$GCLOUD_CMD --port=8080"
+          # Native HTTP probes on /health (probes bypass IAM, so no auth is added and
+          # the service stays --no-allow-unauthenticated). Values tolerate scale-to-zero
+          # cold starts and a Neon-backed service waking up without restart loops:
+          # - startup: 5s period x 24 failures = up to 120s to become healthy.
+          # - liveness: starts only after startup succeeds; 30s period x 5 failures
+          #   (150s of continuous failure) before a restart, so a transient database
+          #   hiccup or compute resume does not kill the instance.
+          # timeoutSeconds must not exceed periodSeconds. Probes add no cost.
+          GCLOUD_CMD="$GCLOUD_CMD --startup-probe=httpGet.path=/health,httpGet.port=8080,initialDelaySeconds=0,timeoutSeconds=3,periodSeconds=5,failureThreshold=24"
+          GCLOUD_CMD="$GCLOUD_CMD --liveness-probe=httpGet.path=/health,httpGet.port=8080,initialDelaySeconds=0,timeoutSeconds=5,periodSeconds=30,failureThreshold=5"
           if [ -z "${API_KEY_SECRET}" ]; then
             echo "Removing stale legacy API-key binding before deployment..."
             gcloud run services update "${SERVICE_NAME}" \

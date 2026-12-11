@@ -20,8 +20,7 @@ rollback paths.
 `openapi/pf-svc-gateway-proxy.json` defines the active gateway routes and backend configuration:
 
 ```text
-GET /reference/health
-GET /income/health
+GET /health
 GET /reference/monetary-units
 GET /income/payroll
 GET /user/workspaces
@@ -30,7 +29,10 @@ POST /user/me/deactivate
 ```
 
 The approved migration config uses the generated `gateway.dev` hostname and keeps the
-health operations keyless. Business operations use native Google API Gateway API-key
+proxy liveness operation (`GET /health`) keyless. Backend health (`/reference/health`,
+`/income/health`) is deliberately not exposed through the gateway; private backends use
+native Cloud Run startup and liveness probes on `/health`, configured in
+`deploy-reusable.yml`. Business operations use native Google API Gateway API-key
 security with the `X-Gateway-API-Key` header. API Gateway forwards original headers, so
 `pf-svc-gateway-proxy` removes that gateway-owned header before backend forwarding;
 application `X-API-Key` remains a temporary compatibility header until backend services
