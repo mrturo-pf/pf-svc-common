@@ -7,7 +7,10 @@ Checks the git-tracked files of one repository:
 * ``broken-anchor``: a link fragment does not match a heading in the target
   Markdown file (GitHub heading slugs);
 * ``local-reference``: a tracked text file contains a maintainer-local absolute
-  path such as ``/Users/<name>/`` or ``$HOME/Documents/``.
+  path such as ``/Users/<name>/`` or ``$HOME/Documents/``.  # check-docs: ignore
+
+A line containing ``check-docs: ignore`` is exempt from the local-reference check
+(for example, the patterns below or test fixtures).
 
 Advisory by default (exit 0, findings printed). ``--strict`` exits 1 on findings.
 No third-party dependencies, so it runs in any CI checkout.
@@ -32,14 +35,15 @@ LOCAL_PATTERNS = [
     # https://host/u/0/home/projects/... are not reported.
     re.compile(r"(?<![\w.~/-])/Users/[A-Za-z0-9._-]+/"),
     re.compile(r"(?<![\w.~/-])/home/(?!runner/)[A-Za-z0-9._-]+/"),
-    re.compile(r"\$HOME/Documents/"),
-    re.compile(r"~/Documents/"),
+    re.compile(r"\$HOME/Documents/"),  # check-docs: ignore
+    re.compile(r"~/Documents/"),  # check-docs: ignore
 ]
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "ftp://")
+IGNORE_MARKER = "check-docs: ignore"
 
 
 @dataclass(frozen=True)
@@ -136,6 +140,8 @@ def check_links(root: Path, rel: str, text: str, cache: dict[Path, set[str]]) ->
 def check_local_references(rel: str, text: str) -> list[Finding]:
     findings: list[Finding] = []
     for number, line in enumerate(text.splitlines(), start=1):
+        if IGNORE_MARKER in line:
+            continue
         for pattern in LOCAL_PATTERNS:
             match = pattern.search(line)
             if match:

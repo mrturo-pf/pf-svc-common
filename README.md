@@ -10,6 +10,7 @@ Gateway route map.
 | --- | --- | --- |
 | `make/common.mk`, `make/templates/service.mk` | Shared Make targets and a service Makefile template | `pf-svc-income`, `pf-svc-reference` |
 | `scripts/` | `sync_deps.py`, `detect_container_cli.sh`, `local_stack_common.sh`, `write_env_common.sh` | FastAPI services' local tooling |
+| `scripts/check_docs.py`, `.github/workflows/docs-check-reusable.yml` | Documentation link and local-reference check | Every PF repository |
 | `.github/workflows/deploy-reusable.yml` | Reusable Cloud Run deployment pipeline | `pf-svc-income`, `pf-svc-reference` |
 | `gateway/openapi/pf-svc-gateway-proxy.json` | API Gateway OpenAPI route map | API Gateway configuration for `pf-svc-gateway-proxy` |
 | `secrets/` | Templates and local-only material (see `secrets/README.md`) | Local development |

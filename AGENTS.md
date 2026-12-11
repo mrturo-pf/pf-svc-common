@@ -89,7 +89,14 @@ do not require new tests, but applicable validation must run.
 python3 scripts/sync_deps.py
 bash -n scripts/*.sh
 python3 -m py_compile scripts/*.py
+python3 -m unittest discover -s scripts/tests
+python3 scripts/check_docs.py --root .
 ```
+
+`scripts/check_docs.py` is the ecosystem documentation check (broken relative links,
+missing anchors, maintainer-local paths). Every PF repository runs it through
+`.github/workflows/docs-check-reusable.yml`; keep its interface (`--root`, `--strict`,
+the `check-docs: ignore` line marker) and the workflow inputs backward compatible.
 
 When a shared change affects a consumer, also run that consumer's documented
 `make check` (or the narrowest applicable target).
