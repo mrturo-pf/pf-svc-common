@@ -1,66 +1,89 @@
 # AGENTS.md — pf-svc-common
 
-Shared infrastructure for the PF ecosystem: reusable Make targets, shell helpers,
-validation scripts, and templates consumed by PF services. This repository is not a
-deployable service and has no HTTP API or database ownership.
+Ecosystem rules are defined once in the root
+[`AGENTS.md`](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md); this file adds
+only what is specific to `pf-svc-common`.
 
 ## Scope
 
-This file governs implementation, testing, documentation, and operations inside
-`pf-svc-common`. Ecosystem ownership boundaries and cross-repository coordination are
-defined in the root [`AGENTS.md`](../../AGENTS.md). This file owns the shared-tooling
-details.
+Shared infrastructure for the PF ecosystem: reusable Make targets, shell helpers,
+validation scripts, templates, the reusable Cloud Run deployment workflow
+(`.github/workflows/deploy-reusable.yml`), and the API Gateway route map
+(`gateway/openapi/pf-svc-gateway-proxy.json`). This repository is not a deployable
+service and has no HTTP API or database ownership.
 
-## Repository responsibilities
+It owns infrastructure intentionally consumed by more than one repository. The primary
+consumers are `pf-svc-reference` and `pf-svc-income`; the gateway route map is consumed
+by the API Gateway configuration for `pf-svc-gateway-proxy`. Service-specific business
+logic belongs in the consuming service repository.
 
-`pf-svc-common` owns reusable infrastructure that is intentionally consumed by more than
-one repository:
-
-- `make/common.mk` and service Makefile templates;
-- shell helpers under `scripts/`;
-- dependency and configuration validation utilities;
-- documentation for integrating the shared targets and helpers.
-
-The primary consumers are `pf-svc-reference` and `pf-svc-income`. Keep shared code generic;
-service-specific business logic belongs in the consuming service repository.
-
-## Architecture and design
+## Architecture
 
 - Make targets provide defaults that consuming repositories can override explicitly.
 - Shell helpers expose small, composable functions and must not assume a particular
   service's application module, database schema, or deployment URL.
-- Shared scripts validate inputs and fail clearly; never hide errors with silent
-  fallbacks or broad exception suppression.
 - Keep dependency direction one-way: consuming services may use `pf-svc-common`, but
   `pf-svc-common` must not import application code or private configuration from them.
 - Prefer the smallest reusable abstraction that solves a demonstrated cross-service
   need. Do not add shared machinery for a single caller.
 
-## Quality and compatibility
+## Invariants
 
-Changes to shared infrastructure are potentially cross-repository changes:
+- Shared scripts validate inputs and fail clearly; never hide errors with silent
+  fallbacks or broad exception suppression.
+- Never commit API keys, passwords, tokens, connection strings, personal data,
+  payroll data, or production payloads. Files under `secrets/` are templates or
+  local-only material; inspect their contents before adding or changing them.
+- Shared scripts must not print secret values or copy secrets into generated files.
+  Runtime credentials belong to the consuming service's secret-management workflow.
+- Cloud cost is the priority: `deploy-reusable.yml` must default every infrastructure
+  setting to the cheapest viable option (`--min-instances=0`, free Trivy scanning
+  over paid scanning, on-demand jobs over always-on services). Any change affects every
+  consumer at once; state its cost and compatibility impact.
+- Follow the root
+  [gateway entry-point rule](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules):
+  shared deployment and configuration changes must not publish direct Cloud Run URLs
+  as consumer endpoints.
+- Do not change database schemas, service APIs, or deployment ownership here as a local
+  workaround; coordinate with the owning repository.
 
-1. Identify every current consumer before changing a shared target or helper.
-2. Preserve existing target names, function names, environment variables, and exit
-   codes unless a migration path is documented.
-3. Add or update executable validation for behavioral changes.
-4. Run the relevant checks in `pf-svc-reference` and `pf-svc-income` before delivery when the
-   change affects their build, test, local-stack, or deployment workflow.
-5. Update this README or the focused documentation when integration behavior changes.
+## Contracts
 
-Documentation-only, formatting-only, and mechanical refactors do not require new
-tests, but applicable validation must still run.
+Changes to shared infrastructure are cross-repository changes:
 
-## Development commands
+1. Identify every current consumer before changing a shared target, helper, workflow,
+   or the gateway route map.
+2. Preserve existing target names, function names, environment variables, workflow
+   inputs, and exit codes unless a migration path is documented.
+3. Run the relevant checks in each affected consumer before delivery.
+4. Update `README.md` or the focused documentation when integration behavior changes.
+
+The reusable workflows retain explicit `pf-svc-income` branches only for the HIST-007
+rollback window. Remove them after that window is closed and its evidence is recorded.
+Current income deployments use Google identity tokens and trusted user context rather
+than a client API-key secret.
+
+## Development
 
 This repository has no application installation or runtime. Its Makefile only
-configures the repository's Git hooks:
+configures the repository's Git hooks (`make install`). Run commands from this
+repository unless a script's documentation says otherwise.
 
-```bash
-make install
-```
+Style:
 
-Useful validations include:
+- Use clear POSIX shell where portability permits; use Bash-specific features only
+  when the script explicitly declares Bash.
+- Quote shell paths and variables. Use `set -euo pipefail` in executable Bash
+  scripts unless the script has a documented reason not to.
+- Avoid duplicating constants, commands, or integration rules across templates and
+  scripts.
+
+## Validation
+
+Use TDD for behavioral changes to shared infrastructure: define executable tests or
+validation checks before implementation, and use contract tests for behavior consumed
+by multiple repositories. Documentation-only, formatting-only, and mechanical changes
+do not require new tests, but applicable validation must run.
 
 ```bash
 python3 scripts/sync_deps.py
@@ -68,59 +91,23 @@ bash -n scripts/*.sh
 python3 -m py_compile scripts/*.py
 ```
 
-Run commands from this repository unless a script's documentation says otherwise.
-When a shared change affects a consumer, run that consumer's documented `make check`
-(or the narrowest applicable target) as well.
+When a shared change affects a consumer, also run that consumer's documented
+`make check` (or the narrowest applicable target).
 
-## Language and style
+## Workflow
 
-- Code, identifiers, comments, docstrings, and documentation are English.
-- Preserve official Chilean regulatory terms and source literals when translation
-  would change their meaning.
-- Use clear POSIX shell where portability permits; use Bash-specific features only
-  when the script explicitly declares Bash.
-- Quote shell paths and variables. Use `set -euo pipefail` in executable Bash
-  scripts unless the script has a documented reason not to.
-- Use SemVer and Conventional Commits in English.
-- Keep files cohesive and avoid duplicating constants, commands, or integration
-  rules across templates and scripts.
+Follow the root
+[contribution workflow](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#repository-contribution-workflow),
+[shared rules](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules)
+(including language and versioning), and
+[GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations).
+Required check: `Documentation language`. Never bypass TLS verification or expose
+credentials in commands or logs.
 
-## Security and secrets
+## References
 
-- Never commit API keys, passwords, tokens, connection strings, personal data,
-  payroll data, or production payloads.
-- Files under `secrets/` are templates or local-only material; inspect their contents
-  before adding or changing them.
-- Shared scripts must not print secret values or copy secrets into generated files.
-- Runtime credentials belong to the consuming service's approved secret-management
-  workflow, not to this repository.
-
-## Gateway entry-point policy
-
-Follow the root [gateway entry-point rule](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules). Shared deployment and configuration
-changes in this repository must not publish direct Cloud Run URLs as consumer
-endpoints.
-
-## Cost and operational safety
-
-Cloud cost is always the priority for shared deployment helpers: prefer scale-to-zero,
-free scanning and on-demand resources over always-on or paid alternatives. Any change
-affecting deployment templates must state its cost and compatibility impact in the
-change documentation.
-
-Do not change database schemas, service APIs, or deployment ownership here as a local
-workaround. Coordinate those changes with the owning repository and update all
-consumers at the integration boundary.
-
-## Git and GitHub operations
-
-Follow the root [contribution workflow](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#repository-contribution-workflow),
-[shared rules](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#shared-rules), and [GitHub and network operations](https://github.com/mrturo-pf/pf-base/blob/main/AGENTS.md#github-and-network-operations). Never bypass TLS
-verification or expose credentials in commands or logs.
-
-## Related documentation
-
-- [`README.md`](README.md) — shared infrastructure overview and integration examples.
-- [`make/README.md`](make/README.md) — shared Make targets and templates.
-- [`scripts/`](scripts/) — helper implementations and script-specific guidance.
-- Root [`AGENTS.md`](../../AGENTS.md) — ecosystem ownership and cross-repository rules.
+- [`README.md`](README.md): overview and quick start.
+- [`docs/usage.md`](docs/usage.md) and [`docs/maintenance.md`](docs/maintenance.md).
+- [`make/README.md`](make/README.md): shared Make targets and templates.
+- [`gateway/README.md`](gateway/README.md): API Gateway route map.
+- [`scripts/`](scripts/): helper implementations.
