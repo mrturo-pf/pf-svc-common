@@ -43,14 +43,18 @@ The backend service account used by API Gateway must have only the required
 `roles/run.invoker` permissions. The proxy runtime service account receives `roles/run.invoker`
 on `pf-svc-user` for both business forwarding and private introspection; API Gateway never
 receives access to the user service directly. Do not add API keys, credentials, or tokens to
-this repository. The gateway configuration uses an explicit 30-second backend deadline for
-this facade. It is not authorization to lock down direct Cloud Run invocation without the
-corresponding IAM and rollback evidence.
+this repository. The gateway configuration sets an explicit backend `deadline` on every
+operation: 60 seconds, and 300 seconds for `POST /reference/sync`. Without it API Gateway
+applies its short default (about 15 seconds), and with scale-to-zero the first request after
+an idle period starts the proxy and the backend in sequence (up to roughly 30 seconds), so it
+returned `504` even though both services answered `200`. Keep the deadline in every
+operation when regenerating the route map. It is not authorization to lock down direct Cloud
+Run invocation without the corresponding IAM and rollback evidence.
 
 ## Cost and rollout
 
 The gateway is intended for `us-central1`, matching the Cloud Run services. Confirm
 current API Gateway pricing, shared billing-account free-tier usage, and egress before
-expanding the facade. The OpenAPI 2.0 `x-google-backend.deadline` is explicitly set to
-30 seconds. Keep the proof of concept bounded until routing, IAM, response headers,
+expanding the facade. The OpenAPI 2.0 `x-google-backend.deadline` is explicitly set (see
+above). Keep the proof of concept bounded until routing, IAM, response headers,
 request correlation, and rollback are evidenced.
