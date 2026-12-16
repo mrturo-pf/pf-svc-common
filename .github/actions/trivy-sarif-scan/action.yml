@@ -18,15 +18,36 @@ inputs:
     description: 'Severity levels to scan for'
     required: false
     default: 'CRITICAL,HIGH'
+  ignorefile:
+    description: 'Optional .trivyignore path relative to the workspace (no absolute path, no "..")'
+    required: false
+    default: ''
 
 runs:
   using: composite
   steps:
+    # Trivy only reads ./.trivyignore from its working directory (the workspace
+    # root), which holds no repository, so the caller's file is passed explicitly.
+    - name: Validate Trivy ignore file
+      if: inputs.ignorefile != ''
+      shell: bash
+      env:
+        IGNOREFILE: ${{ inputs.ignorefile }}
+      run: |
+        set -euo pipefail
+        case "${IGNOREFILE}" in
+          /*|*..*) echo "::error::ignorefile must be relative and must not contain '..'"; exit 1 ;;
+        esac
+        [ -f "${IGNOREFILE}" ] || { echo "::error::ignorefile not found: ${IGNOREFILE}"; exit 1; }
+
     # Pass 1: SARIF for GitHub Security tab (exit-code 0 — always creates file)
     - name: Trivy scan — SARIF
       shell: bash
+      env:
+        IGNOREFILE: ${{ inputs.ignorefile }}
       run: |
         trivy image \
+          ${IGNOREFILE:+--ignorefile "${IGNOREFILE}"} \
           --input ${{ inputs.image_tar }} \
           --format sarif \
           --output ${{ inputs.sarif_file }} \
@@ -42,8 +63,11 @@ runs:
     # Pass 2: pipeline gate — blocks on CRITICAL/HIGH with available fixes
     - name: Trivy scan — pipeline gate
       shell: bash
+      env:
+        IGNOREFILE: ${{ inputs.ignorefile }}
       run: |
         trivy image \
+          ${IGNOREFILE:+--ignorefile "${IGNOREFILE}"} \
           --input ${{ inputs.image_tar }} \
           --format table \
           --severity ${{ inputs.severity }} \

@@ -85,6 +85,11 @@ on:
         required: false
         type: boolean
         default: false
+      trivy_ignorefile:
+        description: 'Optional Trivy ignore file, relative to the caller repository root (for example .trivyignore); entries must carry an exp: date'
+        required: false
+        type: string
+        default: ''
       database_secret_name:
         description: 'Secret Manager name containing this service database URL'
         required: false
@@ -347,6 +352,7 @@ jobs:
           image_tar: /tmp/${{ inputs.repo_name }}-scan.tar
           sarif_file: trivy-results.sarif
           severity: CRITICAL,HIGH
+          ignorefile: ${{ inputs.trivy_ignorefile != '' && format('{0}/{1}', inputs.repo_name, inputs.trivy_ignorefile) || '' }}
 
       # Tag and package the release artifact — only needed when deploying
       - name: Tag image for Artifact Registry
