@@ -1,0 +1,31 @@
+name: CI / Gateway route map
+
+# Read-only check of the checked-in API Gateway route map. No secrets and no cloud
+# access: the live comparison is run by the owner (see gateway/README.md).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  gateway-route-map:
+    name: Gateway route map
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Contract tests
+        shell: bash
+        run: |
+          rc=0
+          python3 -m unittest discover -s tests/contract > "$RUNNER_TEMP/contract.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/contract.log"
+          # Any failing test fails the step; a run that discovers zero tests must fail too.
+          [ "$rc" -eq 0 ]
+          grep -Eq '^Ran [1-9][0-9]* tests?' "$RUNNER_TEMP/contract.log"
+      - name: Route map rules
+        run: python3 -I scripts/gateway_route_drift.py rules gateway/openapi/pf-svc-gateway-proxy.json
