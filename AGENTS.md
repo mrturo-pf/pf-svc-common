@@ -90,8 +90,15 @@ python3 scripts/sync_deps.py
 bash -n scripts/*.sh
 python3 -m py_compile scripts/*.py
 python3 -m unittest discover -s scripts/tests
+python3 -m unittest discover -s tests/contract
+python3 -I scripts/gateway_route_drift.py rules gateway/openapi/pf-svc-gateway-proxy.json
 python3 scripts/check_docs.py --root .
 ```
+
+`tests/contract/` holds the black-box contract tests of `scripts/gateway_route_drift.py`
+(the gateway route-map comparator); `CI / Gateway route map` runs them and the `rules`
+command on every pull request. Implementation agents may run these tests but not edit them.
+The owner-run live `compare` is documented in [`gateway/README.md`](gateway/README.md).
 
 `scripts/check_docs.py` is the ecosystem documentation check (broken relative links,
 missing anchors, maintainer-local paths). Every PF repository runs it through
