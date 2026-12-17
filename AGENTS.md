@@ -13,7 +13,14 @@ validation scripts, templates, the reusable Cloud Run deployment workflow
 service and has no HTTP API or database ownership.
 
 It owns infrastructure intentionally consumed by more than one repository. The primary
-consumers are `pf-svc-reference`, `pf-svc-income`, and `pf-svc-user`; the gateway route map is consumed
+consumers are `pf-svc-reference`, `pf-svc-income`, `pf-svc-user`, and `pf-ops-billing` (which uses
+`database_mode: none`, `extra_secret`, `max_instances` and `concurrency` of
+`deploy-reusable.yml`; defaults keep the other consumers unchanged). The deploy fails on a
+missing service unless `allow_first_deploy: true` (default `false`), which tolerates only
+gcloud's "Cannot find service <name>" error and then prints a `::warning::` annotation to remove
+it after the first deploy. Limits are `max_instances` 1-10 and `concurrency` 1-1000 (integers). With `database_mode: none` the deploy always
+adds `--clear-cloudsql-instances` and adds `--clear-secrets` only when no secret is mounted
+(gcloud treats clear and set/add as mutually exclusive); `required` adds neither; the gateway route map is consumed
 by the API Gateway configuration for `pf-svc-gateway-proxy`. Service-specific business
 logic belongs in the consuming service repository.
 
