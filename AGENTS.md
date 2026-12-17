@@ -95,6 +95,9 @@ python3 -I scripts/gateway_route_drift.py rules gateway/openapi/pf-svc-gateway-p
 python3 scripts/check_docs.py --root .
 ```
 
+CI requires 100% line and branch coverage of `scripts/*.py` (`.coveragerc`); the shell scripts (`.sh`) are not Python-measurable and are excluded by design. Reproduce the gate locally with
+`python3 -m coverage run -m unittest discover -s scripts/tests && python3 -m coverage report`.
+
 `tests/contract/` holds the black-box contract tests of `scripts/gateway_route_drift.py`
 (the gateway route-map comparator); `CI / Gateway route map` runs them and the `rules`
 command on every pull request. Implementation agents may run these tests but not edit them.

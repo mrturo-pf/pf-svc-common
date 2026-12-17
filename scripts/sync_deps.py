@@ -91,11 +91,9 @@ def main() -> int:
         rates_ver = rates_deps.get(dep)
 
         if income_ver != rates_ver:
-            # At least one has it defined, but they differ
-            if income_ver or rates_ver:
-                mismatches.append(
-                    (dep, income_ver or "MISSING", rates_ver or "MISSING")
-                )
+            mismatches.append(
+                (dep, income_ver or "MISSING", rates_ver or "MISSING")
+            )
 
     # Report results
     if mismatches:
