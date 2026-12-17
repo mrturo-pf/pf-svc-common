@@ -1799,6 +1799,36 @@
           }
         ]
       }
+    },
+    "/billing/reports/daily": {
+      "post": {
+        "operationId": "Billing_post_reports_daily",
+        "x-google-backend": {
+          "address": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "jwt_audience": "https://pf-svc-gateway-proxy-yqd4p7fzaa-uc.a.run.app",
+          "path_translation": "APPEND_PATH_TO_ADDRESS",
+          "deadline": 150.0
+        },
+        "parameters": [
+          {
+            "name": "X-Request-ID",
+            "in": "header",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        }
+      }
     }
   },
   "securityDefinitions": {
