@@ -16,7 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Unit tests
-        run: python3 -m unittest discover -s scripts/tests
+      - name: Install coverage
+        run: python3 -m pip install coverage==7.18.0
+      - name: Unit tests with 100% coverage
+        run: |
+          python3 -m coverage run -m unittest discover -s scripts/tests
+          python3 -m coverage report
       - name: Check links and local references
         run: python3 scripts/check_docs.py --root . --strict
