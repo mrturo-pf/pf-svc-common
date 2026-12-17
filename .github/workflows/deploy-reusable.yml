@@ -133,6 +133,31 @@ on:
         required: false
         type: string
         default: ''
+      database_mode:
+        description: 'required (default) mounts the database secret and Cloud SQL; none skips both and ignores database_secret_name'
+        required: false
+        type: string
+        default: required
+      extra_secret:
+        description: 'Optional extra Secret Manager mount as ENV=SECRET (mounted as ENV=SECRET:latest); ENV is upper-case, SECRET is [A-Za-z0-9_-]+'
+        required: false
+        type: string
+        default: ''
+      max_instances:
+        description: 'Cloud Run --max-instances'
+        required: false
+        type: number
+        default: 2
+      concurrency:
+        description: 'Cloud Run --concurrency'
+        required: false
+        type: number
+        default: 80
+      allow_first_deploy:
+        description: 'true tolerates a service that does not exist yet (first deploy); default false fails on a missing service'
+        required: false
+        type: boolean
+        default: false
       smoke_url:
         description: 'Optional public gateway health URL; defaults to the direct Cloud Run URL'
         required: false
@@ -423,9 +448,22 @@ jobs:
       # Pre-flight check: verify Secret Manager secrets exist before deploying
       - name: Verify Secret Manager secrets exist
         continue-on-error: true
+        env:
+          DATABASE_MODE: ${{ inputs.database_mode }}
+          EXTRA_SECRET: ${{ inputs.extra_secret }}
         run: |
           set -e
-          
+
+          case "${DATABASE_MODE}" in
+            required|none) ;;
+            *) echo "ERROR: database_mode must be 'required' or 'none'"; exit 1 ;;
+          esac
+          EXTRA_RE='^[A-Z][A-Z0-9_]*=[A-Za-z0-9_-]+$'
+          if [ -n "${EXTRA_SECRET}" ] && ! [[ "${EXTRA_SECRET}" =~ ${EXTRA_RE} ]]; then
+            echo "ERROR: extra_secret must match ENV=SECRET (${EXTRA_RE})"
+            exit 1
+          fi
+
           echo "Checking required secrets in Secret Manager..."
           
           # Extract service name without 'pf-' prefix (pf-svc-reference -> RATES)
@@ -435,9 +473,12 @@ jobs:
           
           MISSING_SECRETS=()
           
-          DATABASE_SECRET="${{ inputs.database_secret_name }}"
-          if ! gcloud secrets describe "${DATABASE_SECRET}" --quiet > /dev/null 2>&1; then
-            MISSING_SECRETS+=("${DATABASE_SECRET}")
+          DATABASE_SECRET=""
+          if [ "${DATABASE_MODE}" = "required" ]; then
+            DATABASE_SECRET="${{ inputs.database_secret_name }}"
+            if ! gcloud secrets describe "${DATABASE_SECRET}" --quiet > /dev/null 2>&1; then
+              MISSING_SECRETS+=("${DATABASE_SECRET}")
+            fi
           fi
           
           # Legacy API key is optional during the JWT-only migration.
@@ -445,6 +486,13 @@ jobs:
             MISSING_SECRETS+=("${API_KEY_SECRET}")
           fi
           
+          if [ -n "${EXTRA_SECRET}" ]; then
+            EXTRA_SECRET_NAME="${EXTRA_SECRET#*=}"
+            if ! gcloud secrets describe "${EXTRA_SECRET_NAME}" --quiet > /dev/null 2>&1; then
+              MISSING_SECRETS+=("${EXTRA_SECRET_NAME}")
+            fi
+          fi
+
           # For pf-svc-reference, also check the Google Drive CSV export secret.
           # Powers POST /exports/financial-data. Since the 2026-09-20
           # migration to a Service Account (see
@@ -476,6 +524,9 @@ jobs:
               elif [ "${SECRET}" = "PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID" ]; then
                 echo "  echo -n '<google-drive-folder-id>' | \\"
                 echo "    gcloud secrets create PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID --data-file=- --replication-policy=automatic"
+              elif [ -n "${EXTRA_SECRET:-}" ] && [ "${SECRET}" = "${EXTRA_SECRET#*=}" ]; then
+                echo "  Create ${SECRET} in Secret Manager out of band (its value is not generated here):"
+                echo "    gcloud secrets create ${SECRET} --data-file=- --replication-policy=automatic"
               else
                 echo "  echo -n \"\$(openssl rand -hex 32)\" | \\"
                 echo "    gcloud secrets create ${SECRET} --data-file=- --replication-policy=automatic"
@@ -535,8 +586,33 @@ jobs:
       # still be supplied by services that have not completed that migration.
       - name: Deploy to Cloud Run
         id: deploy
+        env:
+          DATABASE_MODE: ${{ inputs.database_mode }}
+          EXTRA_SECRET: ${{ inputs.extra_secret }}
+          MAX_INSTANCES: ${{ inputs.max_instances }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          ALLOW_FIRST_DEPLOY: ${{ inputs.allow_first_deploy }}
         run: |
           set -eo pipefail
+          # The pre-flight is non-blocking, so the deploy step validates again.
+          case "${DATABASE_MODE}" in
+            required|none) ;;
+            *) echo "ERROR: database_mode must be 'required' or 'none'"; exit 1 ;;
+          esac
+          EXTRA_RE='^[A-Z][A-Z0-9_]*=[A-Za-z0-9_-]+$'
+          if [ -n "${EXTRA_SECRET}" ] && ! [[ "${EXTRA_SECRET}" =~ ${EXTRA_RE} ]]; then
+            echo "ERROR: extra_secret must match ENV=SECRET (${EXTRA_RE})"
+            exit 1
+          fi
+          for LIMIT in "${MAX_INSTANCES}" "${CONCURRENCY}"; do
+            case "${LIMIT}" in
+              ''|0*|*[!0-9]*) echo "ERROR: max_instances must be an integer 1-10 and concurrency an integer 1-1000"; exit 1 ;;
+            esac
+          done
+          # Length guard first: a huge digit string would overflow the numeric test.
+          if [ "${#MAX_INSTANCES}" -gt 2 ] || [ "${#CONCURRENCY}" -gt 4 ] || [ "${MAX_INSTANCES}" -gt 10 ] || [ "${CONCURRENCY}" -gt 1000 ]; then
+            echo "ERROR: max_instances must be an integer 1-10 and concurrency an integer 1-1000"; exit 1
+          fi
           IMAGE_REPOSITORY="${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}"
           IMAGE_TAG="${IMAGE_REPOSITORY}:${{ github.sha }}"
           IMAGE_DIGEST="$(gcloud artifacts docker images describe "${IMAGE_TAG}" \
@@ -557,9 +633,12 @@ jobs:
           # PF_SVC_<NAME>_DATABASE_URL, derived from the repository name
           # (pf-svc-reference, pf-svc-income, pf-svc-user).
           DATABASE_ENV="$(echo "${{ inputs.repo_name }}" | tr '[:lower:]-' '[:upper:]_')_DATABASE_URL"
-          SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest"
+          SECRETS_ARG=""
+          if [ "${DATABASE_MODE}" = "required" ]; then
+            SECRETS_ARG="${DATABASE_ENV}=${{ inputs.database_secret_name }}:latest"
+          fi
           if [ -n "${API_KEY_SECRET}" ]; then
-            SECRETS_ARG="${SECRETS_ARG},${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
+            SECRETS_ARG="${SECRETS_ARG:+${SECRETS_ARG},}${API_KEY_SECRET}=${API_KEY_SECRET}:latest"
           fi
 
 
@@ -568,7 +647,10 @@ jobs:
           # to a Service Account, only the destination folder ID is a
           # secret -- ADC handles authentication, no OAuth token needed.
           if [ "${{ inputs.repo_name }}" = "pf-svc-reference" ]; then
-            SECRETS_ARG="${SECRETS_ARG},PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID=PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID:latest"
+            SECRETS_ARG="${SECRETS_ARG:+${SECRETS_ARG},}PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID=PF_SVC_REFERENCE_GDRIVE_EXPORT_FOLDER_ID:latest"
+          fi
+          if [ -n "${EXTRA_SECRET}" ]; then
+            SECRETS_ARG="${SECRETS_ARG:+${SECRETS_ARG},}${EXTRA_SECRET}:latest"
           fi
 
           # Plain (non-secret) env vars. PF_SVC_REFERENCE_URL is a public Cloud Run
@@ -613,8 +695,8 @@ jobs:
           GCLOUD_CMD="$GCLOUD_CMD --no-allow-unauthenticated"
           GCLOUD_CMD="$GCLOUD_CMD --service-account=${{ env.RUNTIME_SA }}"
           GCLOUD_CMD="$GCLOUD_CMD --min-instances=0"
-          GCLOUD_CMD="$GCLOUD_CMD --max-instances=2"
-          GCLOUD_CMD="$GCLOUD_CMD --concurrency=80"
+          GCLOUD_CMD="$GCLOUD_CMD --max-instances=${MAX_INSTANCES}"
+          GCLOUD_CMD="$GCLOUD_CMD --concurrency=${CONCURRENCY}"
           GCLOUD_CMD="$GCLOUD_CMD --timeout=300"
           GCLOUD_CMD="$GCLOUD_CMD --memory=512Mi"
           GCLOUD_CMD="$GCLOUD_CMD --cpu=1"
@@ -629,19 +711,48 @@ jobs:
           # timeoutSeconds must not exceed periodSeconds. Probes add no cost.
           GCLOUD_CMD="$GCLOUD_CMD --startup-probe=httpGet.path=/health,httpGet.port=8080,initialDelaySeconds=0,timeoutSeconds=3,periodSeconds=5,failureThreshold=24"
           GCLOUD_CMD="$GCLOUD_CMD --liveness-probe=httpGet.path=/health,httpGet.port=8080,initialDelaySeconds=0,timeoutSeconds=5,periodSeconds=30,failureThreshold=5"
+          ERR_FILE="$(mktemp)"
+          trap 'rm -f "${ERR_FILE}"' EXIT
+          FIRST_DEPLOY_WARNING="::warning::allow_first_deploy is true and the service did not exist; remove allow_first_deploy after the first deploy."
+          # Matches gcloud's missing-service error, not "Cannot find service account ...".
+          MISSING_RE="Cannot find service \\[?${SERVICE_NAME}([^A-Za-z0-9_-]|\$)"
           if [ -z "${API_KEY_SECRET}" ]; then
             echo "Removing stale legacy API-key binding before deployment..."
-            gcloud run services update "${SERVICE_NAME}" \
+            # A first deploy (allow_first_deploy=true) has nothing to clean.
+            if ! gcloud run services update "${SERVICE_NAME}" \
               --region="${REGION}" \
               --remove-secrets=PF_SVC_API_KEY \
-              --quiet
+              --quiet 2> "${ERR_FILE}"; then
+              cat "${ERR_FILE}"
+              if [ "${ALLOW_FIRST_DEPLOY}" = "true" ] && grep -Eq "${MISSING_RE}" "${ERR_FILE}"; then
+                echo "Service ${SERVICE_NAME} does not exist yet; skipping legacy cleanup."
+                echo "${FIRST_DEPLOY_WARNING}"
+              else
+                exit 1
+              fi
+            else
+              cat "${ERR_FILE}"
+            fi
           fi
-          GCLOUD_CMD="$GCLOUD_CMD --set-secrets=${SECRETS_ARG}"
+          if [ -n "${SECRETS_ARG}" ]; then
+            GCLOUD_CMD="$GCLOUD_CMD --set-secrets=${SECRETS_ARG}"
+          fi
+          if [ "${DATABASE_MODE}" = "none" ]; then
+            # Clear attachments left by an earlier revision; gcloud rejects a clear flag
+            # together with its set/add counterpart.
+            GCLOUD_CMD="$GCLOUD_CMD --clear-cloudsql-instances"
+            if [ -z "${SECRETS_ARG}" ]; then
+              GCLOUD_CMD="$GCLOUD_CMD --clear-secrets"
+            fi
+          fi
           GCLOUD_CMD="$GCLOUD_CMD --set-env-vars=${ENV_VARS_ARG}"
           GCLOUD_CMD="$GCLOUD_CMD --quiet"
           
           # Add Cloud SQL instance if provided
-          CLOUDSQL_INSTANCE="${{ secrets.GCP_CLOUD_SQL_INSTANCE || '' }}"
+          CLOUDSQL_INSTANCE=""
+          if [ "${DATABASE_MODE}" = "required" ]; then
+            CLOUDSQL_INSTANCE="${{ secrets.GCP_CLOUD_SQL_INSTANCE || '' }}"
+          fi
           if [ -n "${CLOUDSQL_INSTANCE}" ]; then
             echo "Adding Cloud SQL instance: ${CLOUDSQL_INSTANCE}"
             GCLOUD_CMD="$GCLOUD_CMD --add-cloudsql-instances=${CLOUDSQL_INSTANCE}"
@@ -652,9 +763,21 @@ jobs:
           # Capture the current revision before deployment. Cloud Run can
           # briefly return this stale value while the new revision is being
           # created, so polling must wait for a different revision name.
-          PREVIOUS_REVISION=$(gcloud run services describe "${{ env.SERVICE_NAME }}" \
+          # A first deploy has no previous revision: tolerate only "not found".
+          if ! PREVIOUS_REVISION=$(gcloud run services describe "${{ env.SERVICE_NAME }}" \
             --region="${{ env.REGION }}" \
-            --format="value(status.latestCreatedRevisionName)")
+            --format="value(status.latestCreatedRevisionName)" 2> "${ERR_FILE}"); then
+            cat "${ERR_FILE}"
+            if [ "${ALLOW_FIRST_DEPLOY}" = "true" ] && grep -Eq "${MISSING_RE}" "${ERR_FILE}"; then
+              echo "Service ${{ env.SERVICE_NAME }} does not exist yet; first deploy."
+              echo "${FIRST_DEPLOY_WARNING}"
+              PREVIOUS_REVISION=""
+            else
+              exit 1
+            fi
+          else
+            cat "${ERR_FILE}"
+          fi
 
           # Execute deployment
           echo "Executing: ${GCLOUD_CMD}"
