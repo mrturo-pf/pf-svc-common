@@ -714,8 +714,9 @@ jobs:
           ERR_FILE="$(mktemp)"
           trap 'rm -f "${ERR_FILE}"' EXIT
           FIRST_DEPLOY_WARNING="::warning::allow_first_deploy is true and the service did not exist; remove allow_first_deploy after the first deploy."
-          # Matches gcloud's missing-service error, not "Cannot find service account ...".
-          MISSING_RE="Cannot find service \\[?${SERVICE_NAME}([^A-Za-z0-9_-]|\$)"
+          # Matches gcloud's missing-service errors (older "Cannot find service [x]" and newer
+          # "Service [x] could not be found"), not "Cannot find service account ...".
+          MISSING_RE="(Cannot find service \\[?${SERVICE_NAME}([^A-Za-z0-9_-]|\$)|Service \\[${SERVICE_NAME}\\] could not be found)"
           if [ -z "${API_KEY_SECRET}" ]; then
             echo "Removing stale legacy API-key binding before deployment..."
             # A first deploy (allow_first_deploy=true) has nothing to clean.

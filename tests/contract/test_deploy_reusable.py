@@ -730,11 +730,14 @@ TOLERATED_MISSING = {
     "bracketed with region": BARE + " in region [us-central1]",
     "unbracketed": "ERROR: (gcloud.run.services.{verb}) Cannot find service pf-svc-income",
     "unbracketed with region": "ERROR: (gcloud.run.services.{verb}) Cannot find service pf-svc-income in region [us-central1]",
+    "could not be found": "ERROR: (gcloud.run.services.{verb}) Service [pf-svc-income] could not be found.",
 }
 NOT_TOLERATED_MISSING = {
     "same-prefix bracketed": "ERROR: (gcloud.run.services.{verb}) Cannot find service [pf-svc-income-v2]",
     "same-prefix unbracketed": "ERROR: (gcloud.run.services.{verb}) Cannot find service pf-svc-income-v2",
     "other service": "ERROR: (gcloud.run.services.{verb}) Cannot find service [other-service]",
+    "other service could not be found": "ERROR: (gcloud.run.services.{verb}) Service [other-service] could not be found.",
+    "same-prefix could not be found": "ERROR: (gcloud.run.services.{verb}) Service [pf-svc-income-v2] could not be found.",
     "suffix of the name": "ERROR: (gcloud.run.services.{verb}) Cannot find service [xpf-svc-income]",
     "service account": "ERROR: (gcloud.run.services.{verb}) Cannot find service account deployer@example.invalid",
     "bare NOT_FOUND": "ERROR: (gcloud.run.services.{verb}) NOT_FOUND: Resource 'pf-svc-income' was not found",
