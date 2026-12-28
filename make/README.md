@@ -47,6 +47,7 @@ Override these AFTER include if needed:
 | `PYTHON` | `python3.12` | Python interpreter |
 | `VENV` | `.venv` | Virtual environment path |
 | `ENV_FILE` | `.env` | Environment file |
+| `JSCPD_VERSION` | `5.4.3` | Pinned jscpd version for the `duplicate-code*` targets |
 
 ## Available Targets
 
