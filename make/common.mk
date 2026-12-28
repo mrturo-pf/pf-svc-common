@@ -60,6 +60,8 @@ endif
 PYTHON := python3.12
 VENV ?= .venv
 ENV_FILE ?= .env
+# Pinned: an unpinned jscpd (5.4.4+) reports clones that 5.4.3 did not and broke CI with no code change. Bump deliberately.
+JSCPD_VERSION ?= 5.4.3
 VENV_BIN = PATH="$(VENV)/bin:$$PATH"
 
 # Corporate registry URLs (set in .env; empty here so .env values take priority)
@@ -195,7 +197,7 @@ _duplicate-code:
 	fi; \
 	export npm_config_fetch_retries=0; \
 	export npm_config_fetch_timeout=10000; \
-	npx --yes --package=jscpd --package="$$JCPD_PLATFORM_PACKAGE" jscpd --mode strict --min-lines 10 --min-tokens 70 --threshold $(DUPLICATE_THRESHOLD) --reporters console --ignore "**/.git/**,**/.venv/**,**/.mypy_cache/**,**/.pytest_cache/**,**/.ruff_cache/**,**/.tox/**,**/.nox/**,**/.coverage/**,**/build/**,**/dist/**,**/.github/**,**/node_modules/**" $(DUPLICATE_PATH)
+	npx --yes --package=jscpd@$(JSCPD_VERSION) --package="$$JCPD_PLATFORM_PACKAGE@$(JSCPD_VERSION)" jscpd --mode strict --min-lines 10 --min-tokens 70 --threshold $(DUPLICATE_THRESHOLD) --reporters console --ignore "**/.git/**,**/.venv/**,**/.mypy_cache/**,**/.pytest_cache/**,**/.ruff_cache/**,**/.tox/**,**/.nox/**,**/.coverage/**,**/build/**,**/dist/**,**/.github/**,**/node_modules/**" $(DUPLICATE_PATH)
 
 .PHONY: security-scan
 security-scan: ## Scan filesystem for misconfigs and secrets
